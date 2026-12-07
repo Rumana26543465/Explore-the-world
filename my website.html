@@ -1,213 +1,2423 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Explore Beyond Limit</title>
-  <style>
-    :root { 
-      --bg: #fdfbf7; 
-      --card-bg: #ffffff; 
-      --accent: #0284c7; 
-      --text-main: #1e293b;
-      --text-muted: #64748b; 
-      --border-color: #e2e8f0;
-      --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text-main); text-align: left; padding: 40px 20px; line-height: 1.6; }
-    
-    input[type="radio"] { display: none; }
-    section { display: none; max-width: 1000px; margin: 0 auto; animation: fadeIn 0.25s ease; }
-    
-    /* Routing Controllers */
-    #nav-home:checked ~ #home,
-    #nav-ocean:checked ~ #ocean,
-    #nav-nature:checked ~ #nature,
-    #nav-space:checked ~ #space,
-    
-    #sub-ocean-1:checked ~ #page-ocean-1, #sub-ocean-2:checked ~ #page-ocean-2, #sub-ocean-3:checked ~ #page-ocean-3, #sub-ocean-4:checked ~ #page-ocean-4, #sub-ocean-5:checked ~ #page-ocean-5, #sub-ocean-6:checked ~ #page-ocean-6, #sub-ocean-7:checked ~ #page-ocean-7, #sub-ocean-8:checked ~ #page-ocean-8, #sub-ocean-9:checked ~ #page-ocean-9, #sub-ocean-10:checked ~ #page-ocean-10,
-
-    #sub-nature-1:checked ~ #page-nature-1, #sub-nature-2:checked ~ #page-nature-2, #sub-nature-3:checked ~ #page-nature-3, #sub-nature-4:checked ~ #page-nature-4, #sub-nature-5:checked ~ #page-nature-5, #sub-nature-6:checked ~ #page-nature-6, #sub-nature-7:checked ~ #page-nature-7, #sub-nature-8:checked ~ #page-nature-8, #sub-nature-9:checked ~ #page-nature-9, #sub-nature-10:checked ~ #page-nature-10,
-
-    #sub-space-1:checked ~ #page-space-1, #sub-space-2:checked ~ #page-space-2, #sub-space-3:checked ~ #page-space-3, #sub-space-4:checked ~ #page-space-4, #sub-space-5:checked ~ #page-space-5, #sub-space-6:checked ~ #page-space-6, #sub-space-7:checked ~ #page-space-7, #sub-space-8:checked ~ #page-space-8, #sub-space-9:checked ~ #page-space-9, #sub-space-10:checked ~ #page-space-10 { display: block; }
-
-    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-
-    h1 { font-size: 2.4rem; font-weight: 800; margin-bottom: 8px; color: #0f172a; text-align: center; }
-    .subtitle { text-align: center; color: var(--text-muted); margin-bottom: 35px; font-size: 1.05rem; }
-    
-    .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; border-bottom: 2px solid var(--border-color); padding-bottom: 15px; }
-    .top-bar h2 { font-size: 1.6rem; color: #0f172a; }
-    .btn-back { background: #ffffff; border: 1px solid var(--border-color); color: var(--text-main); padding: 8px 16px; border-radius: 6px; cursor: pointer; text-decoration: none; font-size: 0.9rem; font-weight: 600; box-shadow: var(--shadow); transition: 0.2s; display: inline-block; }
-    .btn-back:hover { background: #f1f5f9; border-color: var(--accent); color: var(--accent); }
-    
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-top: 20px; }
-    
-    /* Main Home Section Cards */
-    .nav-card { display: block; position: relative; height: 260px; border-radius: 12px; overflow: hidden; cursor: pointer; text-decoration: none; color: #fff; border: 1px solid var(--border-color); box-shadow: var(--shadow); transition: transform 0.2s; }
-    .nav-card:hover { transform: translateY(-3px); }
-    .nav-card img { width: 100%; height: 100%; object-fit: cover; }
-    .nav-card .overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(15,23,42,0.9), rgba(15,23,42,0.2)); display: flex; flex-direction: column; justify-content: flex-end; padding: 20px; text-align: left; }
-    .nav-card h3 { font-size: 1.35rem; margin-bottom: 4px; color: #fff; }
-    .nav-card p { font-size: 0.88rem; color: #cbd5e1; }
-
-    /* Directory Sub-cards with clean thumbnail & text layout */
-    .media-card { background: var(--card-bg); border-radius: 10px; border: 1px solid var(--border-color); overflow: hidden; text-align: left; cursor: pointer; box-shadow: var(--shadow); display: flex; align-items: center; padding: 12px; gap: 15px; transition: 0.2s; }
-    .media-card:hover { border-color: var(--accent); background: #ffffff; }
-    .media-card img { width: 75px; height: 75px; border-radius: 8px; object-fit: cover; flex-shrink: 0; }
-    .media-card .info h4 { font-size: 1rem; color: var(--accent); margin-bottom: 3px; }
-    .media-card .info p { font-size: 0.82rem; color: var(--text-muted); line-height: 1.4; }
-
-    /* Detailed Article Layout */
-    .article-container { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 12px; padding: 35px; text-align: left; margin-bottom: 30px; box-shadow: var(--shadow); }
-    .article-container h2 { font-size: 2rem; margin-bottom: 10px; color: #0f172a; }
-    .article-container .lead { font-size: 1.1rem; color: #334155; margin-bottom: 20px; font-weight: 500; }
-    .article-container p { font-size: 1rem; color: var(--text-muted); margin-bottom: 15px; line-height: 1.7; }
-    .article-img { width: 100%; max-height: 380px; object-fit: cover; border-radius: 8px; margin: 20px 0; border: 1px solid var(--border-color); }
-    .fact-box { background: #f8fafc; border-left: 4px solid var(--accent); padding: 15px; border-radius: 0 8px 8px 0; margin: 20px 0; font-size: 0.95rem; color: #1e293b; border-top: 1px solid var(--border-color); border-right: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color); }
-    .article-meta { font-size: 0.8rem; color: var(--accent); text-transform: uppercase; letter-spacing: 1px; font-weight: 700; margin-bottom: 6px; }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Explore Beyond Limits</title>
+<link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&amp;family=Crimson+Pro:wght@600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+<style>
+/* Theme tokens */
+:root {
+  --e:#ba1a1a; --ios:#eef1f0;
+  --ip:#80d5cb; --is:#2d3130;
+  --lg:24px; --md:16px;
+  --mono:"Source Code Pro",monospace; --oe:#fff;
+  --op:#fff; --os:#fff;
+  --os2:#181c1c; --osv:#3e4947;
+  --ot:#fff; --ov:#bdc9c6;
+  --p:#005c55; --pc:#0f766e;
+  --s1:0 1px 2px #0000000d; --s2:0 10px 15px -3px #0000001a,0 4px 6px -4px #0000001a;
+  --sans:Commissioner,system-ui,sans-serif; --s:#000;
+  --sec:48px; --s2:#904d00;
+  --serif:"Crimson Pro",Georgia,serif; --sm:8px;
+  --s22:#f7faf8; --sc:#ebefed;
+  --scl:#f1f4f3; --scl2:#fff;
+  --tc:color,background-color,border-color,text-decoration-color,fill,stroke; --tt:#e6f6f4;
+  --t:#0047bf; --tc:#1e5fe7;
+  --xl:32px; --xs:4px }
+*,::before,::after { box-sizing:border-box; border:0 solid #e5e7eb }
+html { line-height:1.5 }
+body {
+  margin:0; background:var(--s22);
+  color:var(--os2); font-family:var(--sans);
+  -webkit-font-smoothing:antialiased }
+h1,h2,h3,p,ul {
+  margin:0; font-size:inherit;
+  font-weight:inherit }
+ul { list-style:none; padding:0 }
+a { color:inherit; text-decoration:inherit }
+img,video { display:block; max-width:100% }
+img {
+  width:100%; height:100%;
+  max-width:100%; max-height:100%;
+  object-fit:contain; object-position:center }
+button {
+  font:inherit; color:inherit;
+  background:none; border:0;
+  padding:0; cursor:pointer }
+.ms {
+  display:inline-block; width:1em;
+  height:1em; line-height:1!important;
+  overflow:hidden; white-space:nowrap;
+  vertical-align:middle; font-family:"Material Symbols Outlined";
+  font-weight:400; font-style:normal }
+/* Page routing and shared base */
+/* One page visible at a time, chosen by the #hash (no JavaScript) */
+body>section { display:none }
+body>section:target { display:block; scroll-margin-top:80px }
+#space:target,#ocean:target { display:block; scroll-margin-top:80px }
+#home:target,#select:target,body:not(:has(section:target)) #home { display:flex }
+header.site,.bk { display:none }
+body:has(section:target:not(#home,#select)) header.site { display:block }
+body:has(#landmarks:target,#ocean:target,#sea-creatures:target,#trips:target) .bk { display:flex }
+body:has(#landmarks:target) nav a[href="#landmarks"],
+body:has(#nature:target,#animals:target,#jungle:target,#rainforest:target,#rivers:target) nav a[href="#nature"],
+body:has(#space:target,#planets:target) nav a[href="#space"],
+body:has(#ocean:target,#sea-creatures:target) nav a[href="#ocean"] { background-color:var(--tt); color:var(--p) }
+body:has(#nature:target) nav a[href="#nature"] { background:none }
+.r1 {
+  background-color:var(--scl2); position:sticky;
+  top:0; z-index:30;
+  border-bottom:1px solid var(--ov) }
+.d1 {
+  display:flex; gap:var(--lg);
+  height:5rem; align-items:center;
+  justify-content:space-between; max-width:80rem;
+  padding-inline:var(--xl); margin-inline:auto; }
+.a1 {
+  display:flex; gap:var(--sm);
+  align-items:center; flex-shrink:0 }
+.t1 {
+  background-color:var(--tt); display:flex;
+  height:2.5rem; align-items:center;
+  justify-content:center; border-radius:9999px;
+  color:var(--p); width:2.5rem; }
+.t2 { font-size:20px; font-weight:600 }
+.t3 {
+  font:600 14px/20px var(--sans); letter-spacing:.05em;
+  color:var(--os2); text-transform:uppercase }
+.n1 {
+  gap:var(--xs); display:none;
+  align-items:center }
+.a2 {
+  font:600 14px/20px var(--sans); border-radius:9999px;
+  letter-spacing:0.1px; color:var(--osv);
+  transition:var(--tc) .15s ease-out; padding:0.5rem var(--md); }
+.a3 {
+  background-color:var(--p); gap:var(--sm);
+  display:inline-flex; align-items:center;
+  justify-content:center; border-radius:9999px;
+  color:var(--op); transition:var(--tc) .15s ease-out;
+  padding:0.625rem var(--lg); }
+.t4 { font-size:16px; font-weight:400 }
+.t5 { font:600 14px/20px var(--sans); letter-spacing:0.1px }
+.s1 { background-color:var(--scl2); border-bottom:1px solid var(--ov) }
+.d2 {
+  display:flex; flex-direction:column;
+  gap:var(--xl); max-width:80rem;
+  margin-inline:auto; padding:var(--sec) var(--xl) }
+.d3 {
+  display:flex; flex-direction:column;
+  gap:var(--sm); max-width:48rem }
+.h1 {
+  font:700 44px/50px var(--serif); text-wrap:balance;
+  letter-spacing:-0.5px; color:var(--os2) }
+.p1 {
+  font:400 16px/26px var(--sans); max-width:65ch;
+  color:var(--osv) }
+.s2 {
+  display:flex; flex-direction:column;
+  gap:var(--sec); max-width:80rem;
+  margin-inline:auto; padding:var(--sec) var(--xl) }
+.d4 {
+  display:flex; flex-direction:column;
+  gap:var(--lg) }
+.c1 {
+  background-color:var(--scl2); display:grid;
+  grid-template-columns:repeat(1,minmax(0,1fr)); align-items:stretch;
+  overflow:hidden; border-radius:24px;
+  box-shadow:var(--s1); border:1px solid var(--ov); }
+.d5 {
+  background-color:var(--scl); min-height:340px;
+  overflow:hidden }
+.d6 {
+  display:flex; flex-direction:column;
+  gap:var(--md); justify-content:center;
+  padding:var(--xl) }
+.d7 {
+  display:flex; gap:var(--sm);
+  align-items:center }
+.t6 {
+  font:500 12px/16px var(--mono); font-variant-numeric:tabular-nums;
+  letter-spacing:0.2px; color:var(--osv) }
+.t7 {
+  font:600 12px/16px var(--sans); letter-spacing:0.4px;
+  color:var(--osv); text-transform:uppercase }
+.h2 { font:600 28px/34px var(--serif); color:var(--os2) }
+.p2 { font:400 16px/26px var(--sans); color:var(--osv) }
+.d8 {
+  background-color:var(--scl); padding:var(--lg);
+  border-radius:16px; border:1px solid var(--ov) }
+.h3 {
+  font:600 12px/16px var(--sans); margin-bottom:var(--sm);
+  letter-spacing:0.4px; color:var(--p);
+  text-transform:uppercase }
+.u1 {
+  font:400 14px/22px var(--sans); list-style-type:disc;
+  padding-left:1.25rem; color:var(--os2) }
+.u1>*+* { margin-top:.375rem }
+.d9 {
+  background-color:var(--scl2); height:24rem;
+  overflow:hidden; position:relative;
+  border-radius:24px; box-shadow:var(--s1);
+  border:1px solid var(--ov); }
+.m1 { transition:transform .25s cubic-bezier(.2,0,0,1) }
+.d11 {
+  display:flex; flex-direction:column;
+  gap:var(--md); justify-content:center;
+  order:2; padding:var(--xl) }
+.d12 {
+  background-color:var(--scl); min-height:340px;
+  order:1; overflow:hidden }
+.d13 {
+  display:flex; flex-direction:column;
+  gap:var(--sm); max-width:42rem }
+.d14 {
+  gap:var(--xl); display:grid;
+  grid-template-columns:repeat(1,minmax(0,1fr)); align-items:stretch }
+.c2 {
+  background-color:var(--scl2); display:flex;
+  flex-direction:column; height:100%;
+  justify-content:space-between; overflow:hidden;
+  border-radius:24px; box-shadow:var(--s1);
+  transition:var(--tc) .15s ease-out; border:1px solid var(--ov); }
+.d15 {
+  background-color:var(--scl); height:20rem;
+  overflow:hidden }
+.m2 { transition:transform .25s cubic-bezier(.2,0,0,1) }
+.d16 {
+  display:flex; flex-direction:column;
+  gap:var(--sm); padding:var(--xl) }
+.h4 {
+  font:600 36px/42px var(--serif); letter-spacing:-0.25px;
+  color:var(--os2) }
+.d17 {
+  padding-bottom:var(--xl); padding-top:var(--xs);
+  padding-inline:var(--xl) }
+.a4 {
+  font:600 14px/20px var(--sans); background-color:var(--p);
+  gap:var(--xs); display:inline-flex;
+  align-items:center; border-radius:9999px;
+  letter-spacing:0.1px; color:var(--op);
+  transition:var(--tc) .15s ease-out; padding:0.75rem var(--xl); }
+.d18 {
+  display:flex; flex-direction:column;
+  gap:var(--lg); max-width:80rem;
+  margin-inline:auto; padding:var(--sec) var(--xl) }
+.a5 {
+  font:600 14px/20px var(--sans); gap:var(--xs);
+  display:inline-flex; align-items:center;
+  align-self:flex-start; letter-spacing:0.1px;
+  color:var(--p); }
+.s3 { background-color:var(--s22); padding-block:var(--sec) }
+.d19 {
+  display:flex; flex-direction:column;
+  gap:var(--lg); max-width:80rem;
+  padding-inline:var(--xl); margin-inline:auto }
+.p3 { font:400 16px/26px var(--sans); color:var(--os2) }
+.p4 { font:400 14px/22px var(--sans); color:var(--os2) }
+.s4 {
+  background-color:var(--scl); padding-block:var(--sec);
+  border-top:1px solid var(--ov) }
+.s5 {
+  background-color:var(--s22); padding-block:var(--sec);
+  border-top:1px solid var(--ov) }
+.d20 {
+  gap:var(--lg); display:grid;
+  grid-template-columns:repeat(1,minmax(0,1fr)); align-items:center }
+.d21 {
+  background-color:var(--scl); height:380px;
+  overflow:hidden; border-radius:24px;
+  box-shadow:var(--s1); border:1px solid var(--ov); }
+.d22 {
+  background-color:var(--is); height:248px;
+  overflow:hidden; position:relative;
+  border-radius:24px; box-shadow:var(--s1);
+  border:1px solid var(--ov); }
+.d23 {
+  display:flex; flex-direction:column;
+  gap:var(--sm) }
+.d24 {
+  background-color:var(--scl2); padding:var(--xl);
+  border-radius:24px; box-shadow:var(--s1);
+  border:1px solid var(--ov); }
+.d25 {
+  background-color:var(--sc); height:380px;
+  overflow:hidden; border-radius:24px;
+  box-shadow:var(--s1); border:1px solid var(--ov); }
+.d26 {
+  display:flex; flex-direction:column;
+  gap:var(--sm) }
+.d27 {
+  background-color:var(--scl2); padding:var(--xl);
+  border-radius:24px; box-shadow:var(--s1);
+  width:100%; border:1px solid var(--ov); }
+.d28 {
+  gap:var(--lg); display:grid;
+  grid-template-columns:repeat(1,minmax(0,1fr)); align-items:flex-start }
+.d29 {
+  background-color:var(--scl); height:18rem;
+  overflow:hidden; border-radius:24px;
+  box-shadow:var(--s1); border:1px solid var(--ov); }
+.d30 {
+  background-color:var(--scl); height:18rem;
+  overflow:hidden; border-radius:24px;
+  box-shadow:var(--s1); border:1px solid var(--ov); }
+.d31 {
+  background-color:var(--scl2); padding:var(--lg);
+  border-radius:24px; box-shadow:var(--s1);
+  border:1px solid var(--ov); }
+.d32 {
+  background-color:var(--is); height:16rem;
+  overflow:hidden; position:relative;
+  border-radius:24px; box-shadow:var(--s1);
+  border:1px solid var(--ov); }
+.m3 { opacity:0.8; transition:transform .25s cubic-bezier(.2,0,0,1) }
+.d34 { margin-top:var(--xl); border-top:1px solid rgba(24,28,28,0.5) }
+.s6 {
+  background-color:var(--s22); padding-block:var(--sec);
+  border-bottom:1px solid var(--ov) }
+.d35 {
+  background-color:var(--scl); height:360px;
+  overflow:hidden; border-radius:24px;
+  box-shadow:var(--s1); border:1px solid var(--ov); }
+.d36 {
+  background-color:var(--is); height:260px;
+  overflow:hidden; position:relative;
+  border-radius:24px; box-shadow:var(--s1);
+  border:1px solid var(--ov); }
+.d37 {
+  background-color:var(--scl2); display:flex;
+  flex-direction:column; gap:var(--md);
+  padding:var(--lg); border-radius:24px;
+  box-shadow:var(--s1); border:1px solid var(--ov); }
+.d38 {
+  display:flex; flex-direction:column;
+  gap:var(--xs); padding-top:var(--md);
+  border-top:1px solid var(--ov) }
+.h5 { font:600 17px/24px var(--sans); color:var(--p) }
+.p5 { font:400 14px/22px var(--sans); color:var(--osv) }
+.s7 {
+  background-color:var(--scl); padding-block:var(--sec);
+  border-bottom:1px solid var(--ov) }
+.s8 { background-color:var(--scl); padding-block:var(--sec) }
+.c3 {
+  background-color:var(--scl2); display:grid;
+  grid-template-columns:repeat(1,minmax(0,1fr)); align-items:center;
+  overflow:hidden; border-radius:24px;
+  box-shadow:var(--s1); border:1px solid var(--ov); }
+.d39 {
+  background-color:var(--is); height:20rem;
+  overflow:hidden }
+.d40 {
+  display:flex; flex-direction:column;
+  gap:var(--md); padding:var(--xl) }
+.t12 {
+  font:600 12px/16px var(--sans); letter-spacing:.05em;
+  color:var(--t); text-transform:uppercase }
+.d41 { padding-top:var(--xs) }
+.s9 {
+  background-color:var(--scl); border-bottom-width:1px;
+  border-top:1px solid var(--ov) }
+.d42 {
+  display:flex; flex-direction:column;
+  gap:var(--xs); max-width:42rem }
+.d43 {
+  gap:var(--lg); display:grid;
+  grid-template-columns:repeat(1,minmax(0,1fr)); align-items:stretch }
+.c4 {
+  background-color:var(--scl2); display:flex;
+  flex-direction:column; height:100%;
+  justify-content:space-between; overflow:hidden;
+  border-radius:24px; box-shadow:var(--s1);
+  border:1px solid var(--ov); }
+.d44 {
+  background-color:var(--is); height:13rem;
+  overflow:hidden }
+.d45 {
+  display:flex; flex-direction:column;
+  gap:var(--sm); padding:var(--lg) }
+.h6 { font:600 20px/28px var(--sans); color:var(--os2) }
+.s10 { background-color:var(--is); color:var(--ios) }
+.t13 {
+  font:600 12px/16px var(--sans); color:var(--ip);
+  letter-spacing:.05em; text-transform:uppercase }
+.h7 {
+  font:600 36px/42px var(--serif); letter-spacing:-0.25px;
+  color:var(--ios) }
+.d46 {
+  background-color:var(--s); overflow:hidden;
+  border-radius:24px; box-shadow:var(--s1);
+  border:1px solid rgba(110,121,119,0.4) }
+.m4 { height:420px }
+.d47 {
+  gap:var(--xl); display:grid;
+  grid-template-columns:repeat(1,minmax(0,1fr)); align-items:center }
+.d48 {
+  display:flex; flex-direction:column;
+  gap:var(--md) }
+.p6 { font:400 16px/26px var(--sans); color:var(--ios) }
+.p7 { font:400 14px/22px var(--sans); color:rgba(238,241,240,0.85) }
+.d50 {
+  background-color:var(--s); height:16rem;
+  overflow:hidden; position:relative;
+  border-radius:24px; border:1px solid rgba(110,121,119,0.4) }
+.m5 { opacity:0.85; transition:transform .25s cubic-bezier(.2,0,0,1) }
+.a6 {
+  font:600 14px/20px var(--sans); gap:var(--xs);
+  display:inline-flex; align-items:center;
+  letter-spacing:0.1px; color:var(--p);
+  width:fit-content; transition:var(--tc) .15s ease-out; }
+.p8 {
+  font:400 16px/26px var(--sans); color:var(--osv);
+  text-wrap:pretty }
+.c5 {
+  background-color:var(--scl2); display:flex;
+  flex-direction:column; height:100%;
+  overflow:hidden; border-radius:24px;
+  box-shadow:var(--s1); border:1px solid var(--ov); }
+.d52 {
+  background-color:var(--is); height:18rem;
+  overflow:hidden }
+.d53 {
+  display:flex; flex:1 1 0%;
+  flex-direction:column; gap:var(--sm);
+  padding:var(--xl) }
+.t14 {
+  font:600 12px/16px var(--sans); font-variant-numeric:tabular-nums;
+  letter-spacing:.05em; color:var(--t);
+  text-transform:uppercase }
+.p9 {
+  font:400 16px/26px var(--sans); color:rgba(238,241,240,0.85);
+  text-wrap:pretty }
+.d54 {
+  background-color:var(--s); height:400px;
+  overflow:hidden; position:relative;
+  border-radius:24px; border:1px solid rgba(110,121,119,0.4) }
+.s11 {
+  background-color:var(--is); color:var(--ios);
+  border-bottom:1px solid rgba(110,121,119,0.3) }
+.t18 {
+  font:600 12px/16px var(--sans); font-variant-numeric:tabular-nums;
+  color:var(--ip); letter-spacing:.05em;
+  text-transform:uppercase }
+.h8 {
+  font:700 56px/62px var(--serif); text-wrap:balance;
+  letter-spacing:-0.75px; color:var(--ios) }
+.a7 {
+  background-color:var(--scl2); display:grid;
+  grid-template-columns:repeat(1,minmax(0,1fr)); align-items:center;
+  overflow:hidden; border-radius:24px;
+  box-shadow:var(--s1); color:var(--os2);
+  transition:var(--tc) .15s ease-out; border:1px solid var(--ov); }
+.d57 {
+  background-color:var(--is); height:20rem;
+  overflow:hidden }
+.t19 {
+  font:600 14px/20px var(--sans); background-color:var(--t);
+  gap:var(--sm); display:inline-flex;
+  align-items:center; border-radius:9999px;
+  letter-spacing:0.1px; color:var(--ot);
+  transition:var(--tc) .15s ease-out; padding:0.75rem var(--xl); }
+.d58 {
+  background-color:var(--is); height:440px;
+  overflow:hidden; width:100% }
+.d59 {
+  gap:var(--xl); display:grid;
+  grid-template-columns:repeat(1,minmax(0,1fr)); align-items:flex-start;
+  max-width:80rem; margin-inline:auto;
+  padding:var(--sec) var(--xl); }
+.d60 {
+  display:flex; flex-direction:column;
+  gap:var(--sm) }
+.p10 {
+  font:600 28px/34px var(--serif); color:var(--os2);
+  text-wrap:pretty }
+.s12 { background-color:var(--scl); border-bottom:1px solid var(--ov) }
+.d61 {
+  gap:var(--xl); display:grid;
+  grid-template-columns:repeat(1,minmax(0,1fr)); align-items:stretch }
+.d62 {
+  background-color:var(--is); height:20rem;
+  overflow:hidden; border-radius:24px;
+  border:1px solid var(--ov) }
+.d63 {
+  background-color:var(--is); height:20rem;
+  overflow:hidden; position:relative;
+  border-radius:24px; border:1px solid var(--ov) }
+.d65 {
+  background-color:var(--s); height:20rem;
+  overflow:hidden; border-radius:24px;
+  border:1px solid rgba(110,121,119,0.4) }
+.d66 {
+  background-color:var(--s); height:20rem;
+  overflow:hidden; position:relative;
+  border-radius:24px; border:1px solid rgba(110,121,119,0.4) }
+.d67 {
+  background-color:var(--is); height:420px;
+  overflow:hidden; border-radius:24px;
+  border:1px solid var(--ov) }
+.d68 {
+  background-color:var(--is); height:18rem;
+  overflow:hidden; position:relative;
+  border-radius:24px; border:1px solid var(--ov) }
+.c6 {
+  background-color:var(--s); display:flex;
+  flex-direction:column; height:100%;
+  overflow:hidden; border-radius:24px;
+  border:1px solid rgba(110,121,119,0.4); }
+.d69 { height:14rem; overflow:hidden }
+.d70 {
+  display:flex; flex-direction:column;
+  gap:var(--xs); padding:var(--lg) }
+.h9 { font:600 20px/28px var(--sans); color:var(--ios) }
+.p11 {
+  font:400 14px/22px var(--sans); color:rgba(238,241,240,0.8);
+  text-wrap:pretty }
+.d71 {
+  background-color:var(--s); height:360px;
+  overflow:hidden; position:relative;
+  border-radius:24px; border:1px solid rgba(110,121,119,0.4) }
+.d72 {
+  display:flex; flex-direction:column;
+  gap:var(--md); max-width:80rem;
+  margin-inline:auto; padding:var(--sec) var(--xl) }
+.a8 {
+  font:600 14px/20px var(--sans); gap:var(--xs);
+  display:inline-flex; align-items:center;
+  letter-spacing:0.1px; color:var(--p);
+  width:fit-content }
+.h10 {
+  font:700 56px/62px var(--serif); text-wrap:balance;
+  letter-spacing:-0.75px; color:var(--os2) }
+.p12 {
+  font:400 16px/26px var(--sans); max-width:42rem;
+  color:var(--osv); text-wrap:pretty }
+.s13 { background-color:var(--s22); border-bottom:1px solid var(--ov) }
+.d73 {
+  gap:var(--xl); display:grid;
+  grid-template-columns:repeat(1,minmax(0,1fr)); align-items:flex-end }
+.d74 {
+  display:flex; flex-direction:column;
+  gap:var(--xs) }
+.h11 {
+  font:700 44px/50px var(--serif); letter-spacing:-0.5px;
+  color:var(--os2) }
+.d76 {
+  background-color:var(--scl); height:440px;
+  overflow:hidden; position:relative;
+  border-radius:24px; box-shadow:var(--s1);
+  border:1px solid var(--ov); }
+.d77 {
+  background-color:var(--scl); height:20rem;
+  overflow:hidden; border-radius:24px;
+  box-shadow:var(--s1); border:1px solid var(--ov); }
+.d78 {
+  background-color:var(--scl); height:20rem;
+  overflow:hidden; position:relative;
+  border-radius:24px; box-shadow:var(--s1);
+  border:1px solid var(--ov); }
+.d79 {
+  background-color:var(--scl2); height:20rem;
+  overflow:hidden; border-radius:24px;
+  box-shadow:var(--s1); border:1px solid var(--ov); }
+.d80 {
+  background-color:var(--scl2); height:20rem;
+  overflow:hidden; position:relative;
+  border-radius:24px; box-shadow:var(--s1);
+  border:1px solid var(--ov); }
+.d81 {
+  gap:var(--xl); display:grid;
+  grid-template-columns:repeat(1,minmax(0,1fr)); align-items:center;
+  max-width:80rem; margin-inline:auto;
+  padding:var(--sec) var(--xl); }
+.d82 {
+  display:flex; flex-direction:column;
+  gap:var(--md) }
+.p13 {
+  font:400 14px/22px var(--sans); color:var(--osv);
+  text-wrap:pretty }
+.d83 {
+  background-color:var(--scl2); height:380px;
+  overflow:hidden; position:relative;
+  border-radius:24px; box-shadow:var(--s1);
+  border:1px solid var(--ov); }
+.s14 { background-color:var(--scl) }
+.d84 {
+  background-color:var(--scl2); display:flex;
+  flex-direction:column; overflow:hidden;
+  border-radius:24px; box-shadow:var(--s1);
+  border:1px solid var(--ov); }
+.d85 {
+  height:460px; overflow:hidden;
+  position:relative }
+.d86 {
+  background-color:var(--scl2); display:flex;
+  flex-direction:column; gap:var(--md);
+  padding:var(--xl); border-top:1px solid var(--ov); }
+.p14 {
+  font:400 16px/26px var(--sans); max-width:48rem;
+  color:var(--osv); text-wrap:pretty }
+.d87 {
+  display:flex; flex-direction:column;
+  gap:var(--sm); max-width:80rem;
+  margin-inline:auto; padding:var(--sec) var(--xl) }
+.d88 {
+  gap:var(--xl); display:grid;
+  grid-template-columns:repeat(1,minmax(0,1fr)); align-items:stretch }
+.d89 {
+  background-color:var(--scl); height:13rem;
+  overflow:hidden; position:relative }
+.d90 {
+  background-color:rgba(241,244,243,0.5); display:flex;
+  flex-direction:column; gap:var(--md);
+  padding-bottom:var(--lg); padding-top:var(--md);
+  padding-inline:var(--lg); border-top:1px solid var(--ov); }
+.d91 {
+  display:flex; align-items:baseline;
+  justify-content:space-between }
+.t20 {
+  font:600 12px/16px var(--sans); letter-spacing:.05em;
+  color:var(--osv); text-transform:uppercase }
+.t21 {
+  font:600 20px/28px var(--sans); font-variant-numeric:tabular-nums;
+  color:var(--p) }
+.k13 {
+  font:600 14px/20px var(--sans); background-color:var(--p);
+  gap:var(--xs); display:inline-flex;
+  align-items:center; justify-content:center;
+  border-radius:9999px; box-shadow:var(--s1);
+  letter-spacing:0.1px; color:var(--op);
+  width:100%; transition:var(--tc) .15s ease-out;
+  padding:0.75rem var(--lg); }
+.t22 { font-size:14px; font-weight:400 }
+.d92 {
+  gap:var(--xl); display:grid;
+  grid-template-columns:repeat(1,minmax(0,1fr)); align-items:stretch }
+@media(min-width:768px) {
+  .n1 { display:flex }
+  .d14 { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .d26 { align-items:flex-end }
+  .d28 { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .d30 { margin-top:var(--xl) }
+  .d43 { grid-template-columns:repeat(3,minmax(0,1fr)) }
+  .d88 { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .d92 { grid-template-columns:repeat(3,minmax(0,1fr)) }
+}
+@media(min-width:1024px) {
+  .c1 { grid-template-columns:repeat(12,minmax(0,1fr)) }
+  .d5 { grid-column:span 6 / span 6 }
+  .d6 { grid-column:span 6 / span 6 }
+  .d11 { grid-column:span 6 / span 6; order:1 }
+  .d12 { grid-column:span 6 / span 6; order:2 }
+  .d20 { grid-template-columns:repeat(12,minmax(0,1fr)) }
+  .d21 { grid-column:span 7 / span 7 }
+  .d22 { grid-column:span 5 / span 5 }
+  .d25 { grid-column:span 7 / span 7 }
+  .d27 { width:91.666667% }
+  .d35 { grid-column:span 7 / span 7 }
+  .d36 { grid-column:span 5 / span 5 }
+  .c3 { grid-template-columns:repeat(12,minmax(0,1fr)) }
+  .d39 { grid-column:span 7 / span 7; height:400px }
+  .d40 { grid-column:span 5 / span 5 }
+  .d47 { grid-template-columns:repeat(12,minmax(0,1fr)) }
+  .d48 { grid-column:span 7 / span 7 }
+  .d49 { grid-column:span 5 / span 5 }
+  .a7 { grid-template-columns:repeat(12,minmax(0,1fr)) }
+  .d57 { grid-column:span 7 / span 7; height:380px }
+  .d59 { grid-template-columns:repeat(12,minmax(0,1fr)) }
+  .d60 { grid-column:span 5 / span 5 }
+  .d61 { grid-template-columns:repeat(12,minmax(0,1fr)) }
+  .d62 { grid-column:span 7 / span 7; height:400px }
+  .d63 { grid-column:span 5 / span 5; height:400px }
+  .d65 { grid-column:span 7 / span 7; height:400px }
+  .d66 { grid-column:span 5 / span 5; height:400px }
+  .d68 { grid-column:span 5 / span 5 }
+  .d73 { grid-template-columns:repeat(12,minmax(0,1fr)) }
+  .d74 { grid-column:span 5 / span 5 }
+  .d75 { grid-column:span 7 / span 7 }
+  .d77 { grid-column:span 7 / span 7; height:380px }
+  .d78 { grid-column:span 5 / span 5; height:380px }
+  .d79 { grid-column:span 7 / span 7; height:380px }
+  .d80 { grid-column:span 5 / span 5; height:380px }
+  .d81 { grid-template-columns:repeat(12,minmax(0,1fr)) }
+  .d82 { grid-column:span 5 / span 5 }
+  .d83 { grid-column:span 7 / span 7 }
+  .d88 { grid-template-columns:repeat(3,minmax(0,1fr)) }
+}
+.a2:hover { background-color:var(--scl); color:var(--p) }
+.a3:hover { background-color:var(--pc) }
+.c2:hover { border-color:var(--p) }
+.a4:hover { background-color:var(--pc) }
+.a5:hover { text-decoration:underline }
+.a6:hover { color:var(--pc) }
+.a7:hover { border-color:var(--t) }
+.a8:hover { text-decoration:underline }
+.k13:hover { background-color:var(--pc) }
+.yt-link{display:block;width:100%;height:100%}.yt-thumb{display:block;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:cover;object-position:center}
+/* Landing page */
+#home {
+  font-family:system-ui,sans-serif; background:#fff;
+  color:#111; min-height:100dvh;
+  flex-direction:column; justify-content:space-between;
+  padding:36px 20px 0;
+  * {
+    box-sizing:border-box; margin:0;
+    padding:0 }
+  a { text-decoration:none; color:inherit }
+  .wrap,.bot {
+    max-width:960px; width:100%;
+    margin:auto }
+  .wrap {
+    display:grid; grid-template-columns:1fr 1.05fr;
+    gap:36px; align-items:center }
+  h1 {
+    font-family:Georgia,serif; font-size:clamp(2.2rem,4vw,3.2rem);
+    line-height:1.1; margin-bottom:14px }
+  p {
+    color:#4b5563; font-size:1rem;
+    line-height:1.55; max-width:400px;
+    margin-bottom:24px }
+  .row {
+    display:flex; gap:10px;
+    flex-wrap:wrap }
+  .btn {
+    display:inline-flex; align-items:center;
+    gap:8px; font-weight:600;
+    font-size:.92rem; padding:12px 22px;
+    border-radius:99px; transition:.2s }
+  .b1 { background:#094d3b; color:#fff }
+  .media {
+    border-radius:18px; overflow:hidden;
+    aspect-ratio:4/3; background:#0b1320;
+    box-shadow:0 16px 36px #0001 }
+  .media video {
+    width:100%; height:100%;
+    object-fit:cover; display:block }
+  .bot {
+    margin-top:44px; display:flex;
+    flex-direction:column; align-items:center;
+    gap:28px }
+  .cards {
+    width:100%; display:grid;
+    grid-template-columns:repeat(3,1fr); gap:16px }
+  .feat {
+    display:flex; align-items:center;
+    justify-content:space-between; padding:16px 22px;
+    border-radius:14px; border:1px solid transparent;
+    font-weight:600; font-size:.98rem;
+    box-shadow:0 4px 12px #0001; transition:.2s }
+  .f1 {
+    background:#0f766e; color:#fff;
+    border-color:#0f766e }
+  .f2 {
+    background:#c2680a; color:#fff;
+    border-color:#c2680a }
+  .f3 {
+    background:#1d4ed8; color:#fff;
+    border-color:#1d4ed8 }
+  .btn:hover,.feat:hover,.soc a:hover { transform:translateY(-3px) }
+  .soc { display:flex; gap:12px; align-items:center }
+  .soc a {
+    width:40px; height:40px;
+    border-radius:50%; background:#f3f4f6;
+    border:1px solid #e5e7eb; display:inline-flex;
+    align-items:center; justify-content:center;
+    overflow:hidden; transition:.2s }
+  .soc a img {
+    display:block; width:auto; height:auto;
+    max-width:100%; max-height:100%;
+    object-fit:contain }
+  footer {
+    width:100%; border-top:1px solid #e5e7eb;
+    padding:16px 0; text-align:center;
+    font-size:.8rem; color:#6b7280 }
+  @media(max-width:820px) {
+    .wrap,.cards { grid-template-columns:1fr; gap:20px }
+  }
+}
+/* Realm selection page */
+#select {
+  font-family:system-ui,sans-serif; background:#f8fafc;
+  color:#111827; min-height:100dvh;
+  flex-direction:column;
+  * {
+    box-sizing:border-box; margin:0;
+    padding:0 }
+  header {
+    position:sticky; top:0;
+    z-index:20; background:#fff;
+    border-bottom:1px solid #e5e7eb }
+  .nav-inner {
+    max-width:1200px; width:100%;
+    margin:0 auto; padding:0 20px;
+    height:68px; display:flex;
+    align-items:center; justify-content:space-between;
+    gap:20px }
+  .nav-right {
+    display:flex; align-items:center;
+    gap:14px }
+  .brand {
+    display:flex; align-items:center;
+    gap:10px; text-decoration:none;
+    color:#111827; font-weight:700;
+    font-size:.82rem; letter-spacing:.06em;
+    text-transform:uppercase; flex-shrink:0 }
+  .brand-icon {
+    width:36px; height:36px;
+    border-radius:50%; background:#f8fafc;
+    border:1px solid #e5e7eb; display:grid;
+    place-items:center; color:#094d3b }
+  nav {
+    display:flex; align-items:center;
+    gap:4px }
+  nav a {
+    text-decoration:none; color:#4b5563;
+    font-size:.9rem; font-weight:600;
+    padding:8px 12px; border-radius:99px;
+    transition:.2s }
+  nav a:hover { color:#094d3b; background:#f3f4f6 }
+  nav a.active { color:#094d3b }
+  .book-btn {
+    text-decoration:none; background:#094d3b;
+    color:#fff; font-size:.88rem;
+    font-weight:600; padding:10px 18px;
+    border-radius:99px; display:inline-flex;
+    align-items:center; gap:6px;
+    transition:.2s; flex-shrink:0 }
+  .book-btn:hover { opacity:.92; transform:translateY(-1px) }
+  main {
+    max-width:1200px; width:100%;
+    margin:0 auto; padding:20px 20px 32px }
+  h1 {
+    font-family:Georgia,serif; font-size:clamp(1.9rem,3.4vw,2.5rem);
+    margin-bottom:4px }
+  .sub { color:#4b5563; margin-bottom:20px }
+  .grid {
+    display:grid; grid-template-columns:repeat(2,1fr);
+    gap:24px }
+  .grid a {
+    text-decoration:none; color:inherit;
+    background:#fff; border:1px solid #e5e7eb;
+    border-radius:16px; overflow:hidden;
+    display:flex; flex-direction:column;
+    box-shadow:0 4px 14px rgba(0,0,0,.04); transition:.2s }
+  .grid a:hover { transform:translateY(-3px) }
+  .grid a>img {
+    width:100%; height:260px;
+    object-fit:cover; background:#e5e7eb;
+    display:block }
+  .grid a>div {
+    padding:14px 18px; display:flex;
+    flex-direction:column; flex:1 }
+  h2 { font-size:1.06rem; margin-bottom:4px }
+  .grid a p {
+    font-size:.84rem; line-height:1.4;
+    color:#4b5563; margin-bottom:10px;
+    flex:1 }
+  b { font-size:.84rem; color:#094d3b }
+  @media(max-width:680px) {
+    .grid { grid-template-columns:1fr }
+  }
+}
+/* Responsive selection-page geometry */
+/* Select page: keep the header and cards within the viewport. */
+#select {
+  width:100%; min-width:0;
+  box-sizing:border-box }
+#select>header,#select>main { width:100%; min-width:0 }
+#select main { max-width:1200px; margin-inline:auto }
+#select .nav-inner { width:100%; min-width:0 }
+#select .nav-right { flex-shrink:0; white-space:nowrap }
+#select .grid { width:100%; grid-template-columns:repeat(2,minmax(0,1fr)) }
+@media(max-width:680px) {
+  #select .grid { grid-template-columns:1fr }
+  #select .nav-inner { gap:10px; padding-inline:12px }
+  #select .nav-right { gap:4px }
+  #select nav a { padding-inline:7px }
+  #select .book-btn { padding-inline:10px }
+}
+</style>
 </head>
 <body>
-
-  <!-- ROOT ROUTING STATES -->
-  <input type="radio" name="nav" id="nav-home" checked>
-  <input type="radio" name="nav" id="nav-ocean">
-  <input type="radio" name="nav" id="nav-nature">
-  <input type="radio" name="nav" id="nav-space">
-
-  <!-- OCEAN SUBPAGE RADIOS -->
-  <input type="radio" name="nav" id="sub-ocean-1"><input type="radio" name="nav" id="sub-ocean-2"><input type="radio" name="nav" id="sub-ocean-3"><input type="radio" name="nav" id="sub-ocean-4"><input type="radio" name="nav" id="sub-ocean-5"><input type="radio" name="nav" id="sub-ocean-6"><input type="radio" name="nav" id="sub-ocean-7"><input type="radio" name="nav" id="sub-ocean-8"><input type="radio" name="nav" id="sub-ocean-9"><input type="radio" name="nav" id="sub-ocean-10">
-
-  <!-- NATURE SUBPAGE RADIOS -->
-  <input type="radio" name="nav" id="sub-nature-1"><input type="radio" name="nav" id="sub-nature-2"><input type="radio" name="nav" id="sub-nature-3"><input type="radio" name="nav" id="sub-nature-4"><input type="radio" name="nav" id="sub-nature-5"><input type="radio" name="nav" id="sub-nature-6"><input type="radio" name="nav" id="sub-nature-7"><input type="radio" name="nav" id="sub-nature-8"><input type="radio" name="nav" id="sub-nature-9"><input type="radio" name="nav" id="sub-nature-10">
-
-  <!-- SPACE SUBPAGE RADIOS -->
-  <input type="radio" name="nav" id="sub-space-1"><input type="radio" name="nav" id="sub-space-2"><input type="radio" name="nav" id="sub-space-3"><input type="radio" name="nav" id="sub-space-4"><input type="radio" name="nav" id="sub-space-5"><input type="radio" name="nav" id="sub-space-6"><input type="radio" name="nav" id="sub-space-7"><input type="radio" name="nav" id="sub-space-8"><input type="radio" name="nav" id="sub-space-9"><input type="radio" name="nav" id="sub-space-10">
-
-
-  <!-- ================= HOME DASHBOARD ================= -->
-  <section id="home">
-    <h1>Explore Beyond Limit</h1>
-    <p class="subtitle">Select a category below to open specific subtopics and structured reading articles.</p>
-    <div class="grid">
-      <label for="nav-ocean" class="nav-card">
-        <img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=600&q=80" alt="Ocean">
-        <div class="overlay"><h3>Explore Ocean</h3><p>Marine life, coral ecosystems, and deep trenches.</p></div>
-      </label>
-      <label for="nav-nature" class="nav-card">
-        <img src="https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=600&q=80" alt="Nature">
-        <div class="overlay"><h3>Explore Nature</h3><p>Forests, mountains, and majestic natural habitats.</p></div>
-      </label>
-      <label for="nav-space" class="nav-card">
-        <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=600&q=80" alt="Space">
-        <div class="overlay"><h3>Explore Space</h3><p>Planets, star clusters, nebulae, and galaxies.</p></div>
-      </label>
+ <header class="site r1">
+  <div class="d1">
+   <a class="a1" href="#home"><span class="t1"><span class="ms t2">explore</span></span> <span class="t3">Explore Beyond Limits</span></a>
+   <nav class="n1">
+    <a class="a2" href="#home">Home</a>
+    <a class="a2" href="#landmarks">Landmarks</a>
+    <a class="a2" href="#nature">Nature</a>
+    <a class="a2" href="#space">Space</a>
+    <a class="a2" href="#ocean">Ocean</a>
+   </nav>
+   <div class="bk a1"><a class="a3" href="#trips"><span class="ms t4">luggage</span> <span class="t5">Book a Trip</span></a></div>
+  </div>
+ </header>
+ <section id="home">
+  <main class="wrap">
+   <div>
+    <h1>Explore Beyond Limits</h1>
+    <p>Landmarks, wild nature, deep oceans and deep space—in film, story and bookable adventures.</p>
+    <div class="row">
+     <a href="#select" class="btn b1">Start Exploring →</a>
+    </div></div>
+   <div class="media">
+    <video src="landing vid.mp4" autoplay muted loop playsinline></video>
+   </div>
+  </main>
+  <div class="bot">
+   <div class="cards">
+    <a href="https://ihavenotv.com/" class="feat f1">
+     <span>Watch documentaries</span>
+     <span>→</span>
+    </a>
+    <a href="#trips" class="feat f2">
+     <span>Book a trip</span>
+     <span>→</span>
+    </a>
+    <a href="mailto:REPLACE_EMAIL" class="feat f3">
+     <span>Contact us</span>
+     <span>→</span>
+    </a>
+   </div>
+   <div class="soc">
+    <a href="https://www.tiktok.com/">
+     <img src="tt logo.png" alt="TikTok">
+    </a>
+    <a href="https://www.Instagram.com/">
+     <img src="ig logo.png" alt="Instagram">
+    </a>
+    <a href="https://www.youtube.com/">
+     <img src="yt logo.png" alt="YouTube">
+    </a>
+   </div>
+   <footer>© 2026 Explore Beyond Limits · Curated cinema, global landmarks &amp; guided expeditions.</footer>
+  </div></section>
+ <section id="select">
+  <header>
+   <div class="nav-inner">
+    <a href="#home" class="brand">
+     <span class="brand-icon" aria-hidden="true">
+      <svg width="18" height="18" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+       <circle cx="12" cy="12" r="10"></circle>
+       <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
+      </svg>
+     </span>
+     <span>Explore Beyond Limits</span>
+    </a>
+    <div class="nav-right">
+     <nav aria-label="Primary">
+      <a href="#home">Home</a>
+      <a href="#select" class="active">Select</a>
+     </nav>
+     <a href="#trips" class="book-btn">Book a trip</a>
+    </div></div>
+  </header>
+  <main>
+   <h1>Choose your realm</h1>
+   <p class="sub">Four interconnected worlds of stories, field guides, and documentary cinema.</p>
+   <section class="grid">
+    <a href="#landmarks">
+     <img src="landmarks card.jfif" alt="Landmarks">
+     <div>
+      <h2>Landmarks</h2>
+      <p>Discover countries, ancient wonders, and architectural stories across every continent.</p>
+      <b>View continents ›</b>
+     </div>
+    </a>
+    <a href="#nature">
+     <img src="nature card.jfif" alt="Nature">
+     <div>
+      <h2>Nature</h2>
+      <p>Journey through the Amazon rainforest, Borneo jungles, and wildlife savannas.</p>
+      <b>Explore biomes ›</b>
+     </div>
+    </a>
+    <a href="#space">
+     <img src="space card e.jpg">
+     <div>
+      <h2>Space</h2>
+      <p>Planets, stars, and historic missions from Apollo 11 to Perseverance on Mars.</p>
+      <b>View missions ›</b>
+     </div>
+    </a>
+    <a href="#ocean">
+     <img src="ocean card.jpg" alt="Ocean">
+     <div>
+      <h2>Ocean</h2>
+      <p>Descend into the Mariana Trench to meet anglerfish, giant squid, and ocean documentaries.</p>
+      <b>Dive deeper ›</b>
+     </div>
+    </a>
+   </section>
+  </main>
+ </section>
+ <section id="landmarks">
+  <section class="s1">
+   <div class="d2">
+    <div class="d3">
+     <h1 class="h1">Ten monuments that shaped human history</h1>
+     <p class="p1">
+      Explore the world's most iconic architectural and natural wonders with curated photography, essential historical facts, and guided
+      video tours.
+     </p>
+    </div></div></section>
+  <section class="s2">
+   <div class="d4">
+    <article class="c1">
+     <div class="d5"><img src="Ef tower.jpg" alt="Eiffel Tower rising above sunlit Parisian trees"></div>
+     <div class="d6">
+      <div class="d7"><span class="t6">01 / 10</span> <span class="t7">Paris, France • 1889</span></div>
+      <h2 class="h2">Eiffel Tower</h2>
+      <p class="p2">
+       Erected as the entrance arch for the 1889 World's Fair, Gustave Eiffel's wrought-iron lattice tower redefined structural
+       engineering and became the enduring silhouette of Paris.
+      </p>
+      <div class="d8">
+       <h3 class="h3">Key Facts</h3>
+       <ul class="u1">
+        <li>Stands 330 meters tall and was the world's tallest human-made structure for 41 years.</li>
+        <li>Constructed from 18,038 prefabricated wrought-iron parts joined by 2.5 million rivets.</li>
+        <li>Repainted every seven years with 60 tons of paint in three graded shades of bronze.</li>
+        <li>Saved from scheduled demolition in 1909 thanks to its long-range radio telegraphy antenna.</li>
+       </ul>
+      </div></div></article>
+    <div class="group d9">
+     <a href="https://www.youtube.com/watch?v=rmMj3df9wl4" target="_blank" rel="noopener noreferrer" aria-label="Watch Eiffel Tower &amp; historic monuments video preview on YouTube" class="yt-link">
+      <img src="https://img.youtube.com/vi/rmMj3df9wl4/hqdefault.jpg" alt="Eiffel Tower &amp; historic monuments video preview" class="yt-thumb">
+     </a>
+    </div></div>
+   <div class="d4">
+    <article class="c1">
+     <div class="d11">
+      <div class="d7"><span class="t6">02 / 10</span> <span class="t7">Northern China • 7th c. BC – 17th c. AD</span></div>
+      <h2 class="h2">Great Wall of China</h2>
+      <p class="p2">
+       Winding across mountain crests, deserts, and steppe frontiers, the Great Wall is humanity's most monumental defensive network and
+       a corridor of Silk Road trade.
+      </p>
+      <div class="d8">
+       <h3 class="h3">Key Facts</h3>
+       <ul class="u1">
+        <li>Spans 21,196 kilometers across all dynasties, including branches, trenches, and natural barriers.</li>
+        <li>Ming builders blended sticky rice porridge with lime to create waterproof, crack-resistant mortar.</li>
+        <li>Beacon towers relayed military warnings hundreds of miles in hours using smoke and fire signals.</li>
+        <li>Fortified passes like Jiayuguan regulated caravan tariffs and cultural exchange along the Silk Road.</li>
+       </ul>
+      </div></div>
+     <div class="d12"><img src="wall china.jpg" alt="Great Wall of China winding along forested mountain ridges"></div>
+    </article>
+    <div class="group d9">
+     <a href="https://youtu.be/Fl8WsVt9tQ8?si=-CmW6bRld0PIIgdD" target="_blank" rel="noopener noreferrer" aria-label="Watch Great Wall of China | National Geographic video preview on YouTube" class="yt-link">
+      <img src="https://img.youtube.com/vi/Fl8WsVt9tQ8/hqdefault.jpg" alt="Great Wall of China | National Geographic video preview" class="yt-thumb">
+     </a>
+    </div></div>
+   <div class="d4">
+    <article class="c1">
+     <div class="d5"><img src="pyramid.jpg" alt="The Great Pyramids of Giza under bright desert sunlight"></div>
+     <div class="d6">
+      <div class="d7"><span class="t6">03 / 10</span> <span class="t7">Giza, Egypt • c. 2560 BC</span></div>
+      <h2 class="h2">Pyramids of Giza</h2>
+      <p class="p2">
+       The last surviving wonder of the ancient world, the Giza necropolis rises from the limestone plateau as an astronomical and
+       architectural testament to Old Kingdom Egypt.
+      </p>
+      <div class="d8">
+       <h3 class="h3">Key Facts</h3>
+       <ul class="u1">
+        <li>Khufu's Great Pyramid comprises roughly 2.3 million limestone and granite blocks.</li>
+        <li>Its base sides align within four-hundredths of a degree of true astronomical north.</li>
+        <li>Originally encased in polished white Tura limestone that gleamed across the Nile valley.</li>
+        <li>Guarded by the Great Sphinx, carved directly from a single 73-meter limestone ridge.</li>
+       </ul>
+      </div></div></article>
+    <div class="group d9">
+     <a href="https://youtu.be/u1S9p3IfCV0?si=wpOT6EqZMfXsWbmM" target="_blank" rel="noopener noreferrer" aria-label="Watch Pyramids of Giza | National Geographic documentary preview on YouTube" class="yt-link">
+      <img src="https://img.youtube.com/vi/u1S9p3IfCV0/hqdefault.jpg" alt="Pyramids of Giza | National Geographic documentary preview" class="yt-thumb">
+     </a>
+    </div></div>
+   <div class="d4">
+    <article class="c1">
+     <div class="d11">
+      <div class="d7"><span class="t6">04 / 10</span> <span class="t7">Cusco Region, Peru • c. 1450 AD</span></div>
+      <h2 class="h2">Machu Picchu</h2>
+      <p class="p2">
+       Perched 2,430 meters above the Urubamba River in the cloud-wrapped Andes, this 15th-century Inca royal estate showcases dry-stone
+       masonry engineered to withstand earthquakes.
+      </p>
+      <div class="d8">
+       <h3 class="h3">Key Facts</h3>
+       <ul class="u1">
+        <li>Built with mortar-free ashlar granite blocks fitted so tightly no knife blade fits between them.</li>
+        <li>Over 700 stepped agricultural terraces drain heavy mountain rains to prevent landslides.</li>
+        <li>The Intihuatana solar stone aligns precisely with the equinoxes and winter solstice.</li>
+        <li>Remained hidden from Spanish colonial forces and was introduced globally by Hiram Bingham in 1911.</li>
+       </ul>
+      </div></div>
+     <div class="d12"><img src="Machu Picchu.jpg" alt="Machu Picchu citadel perched beneath Huayna Picchu peak"></div>
+    </article>
+    <div class="group d9">
+     <a href="https://youtu.be/Imzu3vTMOUo?si=fppq1KERqD2UIuuS" target="_blank" rel="noopener noreferrer" aria-label="Watch Machu Picchu | National Geographic documentary preview on YouTube" class="yt-link">
+      <img src="https://img.youtube.com/vi/Imzu3vTMOUo/hqdefault.jpg" alt="Machu Picchu | National Geographic documentary preview" class="yt-thumb">
+     </a>
+    </div></div>
+   <div class="d4">
+    <article class="c1">
+     <div class="d5"><img src="Colosseum.jpg" alt="Exterior travertine arches of the Colosseum in Rome"></div>
+     <div class="d6">
+      <div class="d7"><span class="t6">05 / 10</span> <span class="t7">Rome, Italy • AD 80</span></div>
+      <h2 class="h2">Colosseum</h2>
+      <p class="p2">
+       Commissioned by Emperor Vespasian as the Flavian Amphitheater, this travertine-and-concrete oval seated 50,000 spectators and
+       perfected modern stadium crowd-flow design.
+      </p>
+      <div class="d8">
+       <h3 class="h3">Key Facts</h3>
+       <ul class="u1">
+        <li>Eighty numbered entrance arches (vomitoria) emptied the entire arena in under 15 minutes.</li>
+        <li>A two-story underground hypogeum housed 28 capstan-powered elevators for stage effects.</li>
+        <li>Imperial fleet sailors rigged a retractable linen awning (velarium) to shade spectators.</li>
+        <li>Remains the largest ancient amphitheater ever constructed anywhere in the world.</li>
+       </ul>
+      </div></div></article>
+    <div class="group d9">
+     <a href="https://youtu.be/YKauA13BU_Y?si=Rz_i0u1TG4TCErS4" target="_blank" rel="noopener noreferrer" aria-label="Watch Colosseum | National Geographic documentary preview on YouTube" class="yt-link">
+      <img src="https://img.youtube.com/vi/YKauA13BU_Y/hqdefault.jpg" alt="Colosseum | National Geographic documentary preview" class="yt-thumb">
+     </a>
+    </div></div>
+   <div class="d4">
+    <article class="c1">
+     <div class="d11">
+      <div class="d7"><span class="t6">06 / 10</span> <span class="t7">Agra, India • 1648</span></div>
+      <h2 class="h2">Taj Mahal</h2>
+      <p class="p2">
+       Commissioned by Mughal Emperor Shah Jahan on the banks of the Yamuna River, the Taj Mahal blends Persian, Islamic, and Indian
+       artistry in translucent Makrana marble.
+      </p>
+      <div class="d8">
+       <h3 class="h3">Key Facts</h3>
+       <ul class="u1">
+        <li>Inlaid with 28 varieties of semi-precious stones including jade, lapis lazuli, and carnelian.</li>
+        <li>Its four 40-meter minarets tilt slightly outward so they fall away from the tomb in an earthquake.</li>
+        <li>Translucent Makrana marble shifts hue from rose-pink at dawn to ivory at noon and silver by moonlight.</li>
+        <li>Framed by a symmetrical four-quadrant charbagh paradise garden and reflecting pool.</li>
+       </ul>
+      </div></div>
+     <div class="d12"><img src="Taj Mahal.jpg" alt="Taj Mahal white marble mausoleum reflected in the central pool"></div>
+    </article>
+    <div class="group d9">
+     <a href="https://youtu.be/665AHTNpf2o?si=-6DaV9-iglN_vFJr" target="_blank" rel="noopener noreferrer" aria-label="Watch Taj Mahal | National Geographic documentary preview on YouTube" class="yt-link">
+      <img src="https://img.youtube.com/vi/665AHTNpf2o/hqdefault.jpg" alt="Taj Mahal | National Geographic documentary preview" class="yt-thumb">
+     </a>
+    </div></div>
+   <div class="d4">
+    <article class="c1">
+     <div class="d5"><img src="Grand Canyon.jpg" alt="Sunlit red sandstone cliffs of the Grand Canyon"></div>
+     <div class="d6">
+      <div class="d7"><span class="t6">07 / 10</span> <span class="t7">Arizona, USA • Natural Wonder</span></div>
+      <h2 class="h2">Grand Canyon</h2>
+      <p class="p2">
+       Carved by the Colorado River across the Colorado Plateau, the Grand Canyon exposes nearly two billion years of Earth's geological
+       history in vivid horizontal strata.
+      </p>
+      <div class="d8">
+       <h3 class="h3">Key Facts</h3>
+       <ul class="u1">
+        <li>Stretches 446 kilometers long, up to 29 kilometers wide, and over 1,800 meters deep.</li>
+        <li>The Inner Gorge reveals Vishnu Basement Rocks formed 1.75 billion years ago.</li>
+        <li>Encompasses five distinct climate and life zones from alpine pine rim to desert floor.</li>
+        <li>Designated an International Dark Sky Park for its pristine stargazing horizons.</li>
+       </ul>
+      </div></div></article>
+    <div class="group d9">
+     <a href="https://youtu.be/VPJW9X7Agsw?si=yBs6cuuel4VcBucv" target="_blank" rel="noopener noreferrer" aria-label="Watch Grand Canyon | National Geographic documentary preview on YouTube" class="yt-link">
+      <img src="https://img.youtube.com/vi/VPJW9X7Agsw/hqdefault.jpg" alt="Grand Canyon | National Geographic documentary preview" class="yt-thumb">
+     </a>
+    </div></div>
+   <div class="d4">
+    <article class="c1">
+     <div class="d11">
+      <div class="d7"><span class="t6">08 / 10</span> <span class="t7">Athens, Greece • 5th c. BC</span></div>
+      <h2 class="h2">Acropolis &amp; Parthenon</h2>
+      <p class="p2">
+       Crowning a flat-topped limestone citadel 150 meters above Athens, the marble temples of the Acropolis embody the zenith of
+       Classical Greek proportion and civic artistry.
+      </p>
+      <div class="d8">
+       <h3 class="h3">Key Facts</h3>
+       <ul class="u1">
+        <li>Built with optical refinements—curved floors and tapered columns—so lines look perfectly straight.</li>
+        <li>Constructed from over 20,000 tons of Pentelic marble hauled 16 kilometers from Mount Pentelikon.</li>
+        <li>Once adorned with a continuous 160-meter sculpted frieze depicting the Panathenaic festival.</li>
+        <li>Trace iron in the marble gives the colonnades their signature warm honey glow in sunlight.</li>
+       </ul>
+      </div></div>
+     <div class="d12"><img src="Acropolis & Parthenon.jpg" alt="The Parthenon crowning the Acropolis hill in Athens"></div>
+    </article>
+    <div class="group d9">
+     <a href="https://youtu.be/t1DntYb9X-o?si=NSw_RV1RmrlJZy4l" target="_blank" rel="noopener noreferrer" aria-label="Watch Acropolis &amp; classical monuments video preview on YouTube" class="yt-link">
+      <img src="https://img.youtube.com/vi/t1DntYb9X-o/hqdefault.jpg" alt="Acropolis &amp; classical monuments video preview" class="yt-thumb">
+     </a>
+    </div></div>
+   <div class="d4">
+    <article class="c1">
+     <div class="d5"><img src="Petra (Al-Khazneh).jpg" alt="Al-Khazneh Treasury facade carved into rose-red sandstone in Petra"></div>
+     <div class="d6">
+      <div class="d7"><span class="t6">09 / 10</span> <span class="t7">Ma'an, Jordan • c. 300 BC</span></div>
+      <h2 class="h2">Petra (Al-Khazneh)</h2>
+      <p class="p2">
+       Carved directly into rose-red sandstone cliffs by the Nabataean Kingdom, Petra flourished as a desert caravan metropolis fed by
+       ingenious flash-flood reservoirs.
+      </p>
+      <div class="d8">
+       <h3 class="h3">Key Facts</h3>
+       <ul class="u1">
+        <li>Entered through the Siq, a dramatic 1.2-kilometer sandstone gorge with 80-meter cliff walls.</li>
+        <li>Masons carved Al-Khazneh from the top down, eliminating the need for tall scaffolding.</li>
+        <li>Rock-cut cisterns and terracotta conduits sustained 30,000 residents in arid desert.</li>
+        <li>Served as a vital crossroads for frankincense, myrrh, and spice caravans to the Mediterranean.</li>
+       </ul>
+      </div></div></article>
+    <div class="group d9">
+     <a href="https://youtu.be/XEzQYrDm4vc?si=ChYXcotPlrmmJsZB" target="_blank" rel="noopener noreferrer" aria-label="Watch Petra &amp; ancient architecture video preview on YouTube" class="yt-link">
+      <img src="https://img.youtube.com/vi/XEzQYrDm4vc/hqdefault.jpg" alt="Petra &amp; ancient architecture video preview" class="yt-thumb">
+     </a>
+    </div></div>
+   <div class="d4">
+    <article class="c1">
+     <div class="d11">
+      <div class="d7"><span class="t6">10 / 10</span> <span class="t7">Sydney, Australia • 1973</span></div>
+      <h2 class="h2">Sydney Opera House</h2>
+      <p class="p2">
+       Jørn Utzon's interlocking vaulted shells on Bennelong Point transformed 20th-century architecture, marrying sculptural
+       expressionism with precast concrete geometry.
+      </p>
+      <div class="d8">
+       <h3 class="h3">Key Facts</h3>
+       <ul class="u1">
+        <li>Every roof shell is geometrically derived from the surface of a single imaginary sphere.</li>
+        <li>Clad in 1,056,006 self-cleaning matte cream and glossy white Swedish ceramic tiles.</li>
+        <li>Cooled naturally by circulating seawater from Sydney Harbour through submerged pipes.</li>
+        <li>Hosts more than 1,800 concerts, operas, and cultural performances every year.</li>
+       </ul>
+      </div></div>
+     <div class="d12"><img src="Sydney Opera House.jpg" alt="Sydney Opera House white sail roofs overlooking Sydney Harbour"></div>
+    </article>
+    <div class="group d9">
+     <a href="https://youtu.be/0D0-u6O_WJc?si=FFqJwuJCe5-DKxAN" target="_blank" rel="noopener noreferrer" aria-label="Watch Sydney Opera House &amp; architectural landmarks video preview on YouTube" class="yt-link">
+      <img src="https://img.youtube.com/vi/0D0-u6O_WJc/hqdefault.jpg" alt="Sydney Opera House &amp; architectural landmarks video preview" class="yt-thumb">
+     </a>
+    </div></div></section></section>
+ <section id="nature">
+  <section class="d2">
+   <div class="d13">
+    <h1 class="h1">Explore the wild natural world</h1>
+    <p class="p2">From untamed wildlife corridors and ancient rainforest canopies to winding river basins and rare atmospheric phenomena.</p>
+   </div>
+   <div class="d14">
+    <article class="group c2">
+     <div>
+      <div class="d15">
+       <img src="Wild Animals.jpg" alt="African lions and giraffes roaming across a sunlit savanna" class="m2">
+      </div>
+      <div class="d16">
+       <h2 class="h4">Wild Animals</h2>
+       <p class="p2">Follow big cats, elephants, and migratory herds across protected savannas and wildlife corridors.</p>
+      </div></div>
+     <div class="d17"><a class="a4" href="#animals"><span>Click for more info</span> <span class="ms t4">arrow_forward</span></a></div>
+    </article>
+    <article class="group c2">
+     <div>
+      <div class="d15"><img src="jungle.jpg" alt="Sunlit tropical jungle canopy in Borneo" class="m2"></div>
+      <div class="d16">
+       <h2 class="h4">Jungle</h2>
+       <p class="p2">Venture into dense, humid equatorial thickets from Borneo's dipterocarp forests to the Congo Basin.</p>
+      </div></div>
+     <div class="d17"><a class="a4" href="#jungle"><span>Click for more info</span> <span class="ms t4">arrow_forward</span></a></div>
+    </article>
+    <article class="group c2">
+     <div>
+      <div class="d15"><img src="rain forest.jpg" alt="Lush emerald Amazon rainforest canopy and winding river" class="m2"></div>
+      <div class="d16">
+       <h2 class="h4">Rainforest</h2>
+       <p class="p2">Step beneath towering emerald canopies sheltering over half of Earth's terrestrial plant and animal life.</p>
+      </div></div>
+     <div class="d17"><a class="a4" href="#rainforest"><span>Click for more info</span> <span class="ms t4">arrow_forward</span></a></div>
+    </article>
+    <article class="group c2">
+     <div>
+      <div class="d15">
+       <img src="River.jpg" alt="Crystal-clear turquoise river and sunlit waterfalls in a green canyon" class="m2">
+      </div>
+      <div class="d16">
+       <h2 class="h4">River</h2>
+       <p class="p2">Trace Earth's great freshwater arteries from glacial headwaters and thundering cascades to lush alluvial deltas.</p>
+      </div></div>
+     <div class="d17"><a class="a4" href="#rivers"><span>Click for more info</span> <span class="ms t4">arrow_forward</span></a></div>
+    </article></div></section></section>
+ <section id="animals">
+  <section class="s1">
+   <div class="d18">
+    <a class="a5" href="#nature"><span class="ms t4">arrow_back</span> <span>Back to Nature</span></a>
+    <div class="d3">
+     <h1 class="h1">Wild Animals</h1>
+     <p class="p2">
+      Explore the animal kingdom across four defining groups—from apex predators and savanna giants to river titans and vibrant birds.
+     </p>
+    </div></div></section>
+  <section class="s3">
+   <div class="d19">
+    <article class="c1">
+     <div class="d5">
+      <img src="pradetor.jpg" alt="Apex predators including a Siberian tiger, African lion, and snow leopard">
+     </div>
+     <div class="d6">
+      <div class="d7"><span class="t6">01 / 04</span></div>
+      <h2 class="h4">Predators</h2>
+      <p class="p3">
+       Built for speed, stealth, and precision, apex predators—from Siberian tigers in snow-dusted taiga and lions on golden savannas to
+       snow leopards on Himalayan cliffs—keep ecosystems balanced by regulating prey populations and shaping natural selection.
+      </p>
+      <p class="p4">
+       Whether hunting in coordinated prides or patrolling vast solitary territories, their keen senses and specialized anatomy make them
+       masters of ambush and pursuit.
+      </p>
+     </div></article>
+    <div class="group d9">
+     <a href="https://youtu.be/UiFjONQDHNM?si=dV5MNONP8xutIPGS" target="_blank" rel="noopener noreferrer" aria-label="Watch Predators | Nat Geo Wild documentary preview on YouTube" class="yt-link">
+      <img src="https://img.youtube.com/vi/UiFjONQDHNM/hqdefault.jpg" alt="Predators | Nat Geo Wild documentary preview" class="yt-thumb" onerror="this.onerror=null;this.src=this.src.replace('/maxresdefault.jpg','/hqdefault.jpg');">
+     </a>
+    </div></div></section>
+  <section class="s4">
+   <div class="d19">
+    <article class="c1">
+     <div class="d11">
+      <div class="d7"><span class="t6">02 / 04</span></div>
+      <h2 class="h4">Giants</h2>
+      <p class="p3">
+       African elephants, towering giraffes, and armored rhinoceroses reshape entire landscapes as they migrate. By clearing dense brush,
+       dispersing seeds, and excavating dry-season waterholes, these mega-herbivores sustain countless smaller species.
+      </p>
+      <p class="p4">
+       Moving in matriarchal herds or watchful towers across sunlit grasslands, their sheer scale offers natural protection while
+       demanding vast, unbroken migration corridors.
+      </p>
+     </div>
+     <div class="d12">
+      <img src="gaints.jpg" alt="African elephants, giraffes, and a rhinoceros together on a sunlit savanna">
+     </div></article>
+    <div class="group d9">
+     <a href="https://youtu.be/_c-3Lzfsqk8?si=DsU43nFuh99WzPhg" target="_blank" rel="noopener noreferrer" aria-label="Watch Giants | Nat Geo Animals documentary preview on YouTube" class="yt-link">
+      <img src="https://img.youtube.com/vi/_c-3Lzfsqk8/hqdefault.jpg" alt="Giants | Nat Geo Animals documentary preview" class="yt-thumb" onerror="this.onerror=null;this.src=this.src.replace('/maxresdefault.jpg','/hqdefault.jpg');">
+     </a>
+    </div></div></section>
+  <section class="s5">
+   <div class="d19">
+    <article class="c1">
+     <div class="d5">
+      <img src="Venomous & Deadly.jpg" alt="Venomous creatures including a green pit viper snake, black and red spider, and desert scorpion">
+     </div>
+     <div class="d6">
+      <div class="d7"><span class="t6">03 / 04</span></div>
+      <h2 class="h4">Venomous &amp; Deadly</h2>
+      <p class="p3">
+       Pit vipers, venomous spiders, and desert scorpions rely on precision-engineered toxins rather than sheer size. Delivered through
+       hollow fangs or articulated stingers, their specialized venoms immobilize prey in seconds across tropical canopies and arid
+       scrublands.
+      </p>
+      <p class="p4">
+       From heat-sensing vipers camouflaged among sunlit leaves to ambush-hunting arachnids and venomous bugs, these creatures also
+       inspire breakthroughs in modern medicine and targeted pain research.
+      </p>
+     </div></article>
+    <div class="group d9">
+     <a href="https://youtu.be/qv2hvCJrM4Q?si=AGQ7sByW28GRBM6J" target="_blank" rel="noopener noreferrer" aria-label="Watch Venomous &amp; Deadly | Nat Geo Animals documentary preview on YouTube" class="yt-link">
+      <img src="https://img.youtube.com/vi/qv2hvCJrM4Q/hqdefault.jpg" alt="Venomous &amp; Deadly | Nat Geo Animals documentary preview" class="yt-thumb" onerror="this.onerror=null;this.src=this.src.replace('/maxresdefault.jpg','/hqdefault.jpg');">
+     </a>
+    </div></div></section>
+  <section class="s4">
+   <div class="d19">
+    <article class="c1">
+     <div class="d11">
+      <div class="d7"><span class="t6">04 / 04</span></div>
+      <h2 class="h4">Birds</h2>
+      <p class="p3">
+       Scarlet macaws, keel-billed toucans, and iridescent resplendent quetzals bring vivid color and song to the upper forest canopy.
+       Across continents, birds serve as vital pollinators, seed dispersers, and aerial hunters.
+      </p>
+      <p class="p4">
+       From transcontinental migrations guided by Earth's magnetic field to intricate courtship displays in misty cloud forests, avian
+       life connects every biome on the planet.
+      </p>
+     </div>
+     <div class="d12">
+      <img src="Birds.jpg" alt="Scarlet macaws, toucan, and emerald quetzal perched in a sunlit rainforest canopy">
+     </div></article>
+    <div class="group d9">
+     <a href="https://youtu.be/wjO1zw-p5Gk?si=QbUj-aQBsdHZ5254" target="_blank" rel="noopener noreferrer" aria-label="Watch Birds &amp; wild habitats | Nat Geo Animals documentary preview on YouTube" class="yt-link">
+      <img src="https://img.youtube.com/vi/wjO1zw-p5Gk/hqdefault.jpg" alt="Birds &amp; wild habitats | Nat Geo Animals documentary preview" class="yt-thumb" onerror="this.onerror=null;this.src=this.src.replace('/maxresdefault.jpg','/hqdefault.jpg');">
+     </a>
+    </div></div></section></section>
+ <section id="jungle">
+  <section class="s1">
+   <div class="d18">
+    <a class="a5" href="#nature"><span class="ms t4">arrow_back</span> <span>Back to Nature</span></a>
+    <div class="d3">
+     <h1 class="h1">Jungle</h1>
+     <p class="p2">
+      Beneath dense emerald canopies and mist-draped river corridors lie the world's most mysterious jungles—ancient botanical
+      labyrinths where uncharted species, towering dipterocarps, and hidden ecosystems thrive far from modern roads.
+     </p>
+    </div></div></section>
+  <section class="s3">
+   <div class="d19">
+    <h2 class="h4">The Amazon Jungle</h2>
+    <div class="d20">
+     <div class="d21"><img src="jungle amazon.jpg" alt="Aerial view of the Amazon jungle canopy and winding river"></div>
+     <div class="group d22">
+     <a href="https://youtu.be/jjCA6GRM6yo?si=GJvi4Paq1_VmxP2Y" target="_blank" rel="noopener noreferrer" aria-label="Watch The Amazon Jungle canopy &amp; 4K tropical forest preview on YouTube" class="yt-link">
+      <img src="https://img.youtube.com/vi/jjCA6GRM6yo/hqdefault.jpg" alt="The Amazon Jungle canopy &amp; 4K tropical forest preview" class="yt-thumb" onerror="this.onerror=null;this.src=this.src.replace('/maxresdefault.jpg','/hqdefault.jpg');">
+     </a>
+    </div></div>
+    <div class="d23">
+     <h3 class="h2">South America's Living Emerald Sea</h3>
+     <div class="d24">
+      <p class="p3">
+       Spanning nine South American nations, the Amazon is the largest and most biodiverse tropical jungle on Earth. Beneath its
+       multi-layered canopy—so dense that rain can take ten minutes to reach the forest floor—jaguars stalk flooded várzea forests, pink
+       river dolphins navigate tannin-dark tributaries, and millions of insect and plant species weave an intricate, self-sustaining
+       climate engine that generates its own rainfall.
+      </p>
+     </div></div></div></section>
+  <section class="s4">
+   <div class="d19">
+    <h2 class="h4">Borneo Dipterocarp Jungle</h2>
+    <div class="d20">
+     <div class="d25"><img src="Borneo Dipterocarp Jungle.jpg" alt="Sunlit tropical jungle canopy and ferns in Borneo"></div>
+     <div class="group d22">
+     <a href="https://youtu.be/THrCxzbjaYM?si=41eYmg7B68hqxplL" target="_blank" rel="noopener noreferrer" aria-label="Watch Borneo Dipterocarp Jungle &amp; tropical canopy 4K preview on YouTube" class="yt-link">
+      <img src="https://img.youtube.com/vi/THrCxzbjaYM/hqdefault.jpg" alt="Borneo Dipterocarp Jungle &amp; tropical canopy 4K preview" class="yt-thumb" onerror="this.onerror=null;this.src=this.src.replace('/maxresdefault.jpg','/hqdefault.jpg');">
+     </a>
+    </div></div>
+    <div class="d26">
+     <h3 class="h2">140-Million-Year-Old Canopy Towers</h3>
+     <div class="d27">
+      <p class="p3">
+       Older than the Amazon itself, Borneo's lowland jungle is dominated by colossal dipterocarp trees that soar over 70 meters into the
+       sky. In this humid island sanctuary, wild orangutans swing between mist-shrouded boughs, clouded leopards prowl limestone caves,
+       and gliding frogs leap from leaf to leaf across one of Southeast Asia's last great primeval wildernesses.
+      </p>
+     </div></div></div></section>
+  <section class="s5">
+   <div class="d19">
+    <h2 class="h4">Congo Basin Jungle</h2>
+    <div class="d20">
+     <div class="d21"><img src="Congo Basin Jungle.jpg" alt="Mist rising over the dense Congo Basin jungle and river tributaries"></div>
+     <div class="group d22">
+     <a href="https://youtu.be/TmS69K8hNSU?si=tzY1AHGQo2GNCHqW" target="_blank" rel="noopener noreferrer" aria-label="Watch Congo Basin Jungle &amp; river forest preview on YouTube" class="yt-link">
+      <img src="https://img.youtube.com/vi/TmS69K8hNSU/hqdefault.jpg" alt="Congo Basin Jungle &amp; river forest preview" class="yt-thumb" onerror="this.onerror=null;this.src=this.src.replace('/maxresdefault.jpg','/hqdefault.jpg');">
+     </a>
+    </div></div>
+    <div class="d23">
+     <h3 class="h2">Central Africa's Misty Heartbeat</h3>
+     <div class="d24">
+      <p class="p3">
+       Stretching across six Central African countries, the Congo Basin forms the planet's second-largest tropical jungle and one of its
+       richest carbon sinks. Hidden within its swampy peatlands and cathedral-like clearings called bais, elusive okapis, western lowland
+       gorillas, and forest elephants gather in mineral-rich glades rarely seen by outsiders.
+      </p>
+     </div></div></div></section>
+  <section class="s4">
+   <div class="d19">
+    <h2 class="h4">Daintree Rainforest Jungle</h2>
+    <div class="d20">
+     <div class="d25"><img src="Daintree Rainforest Jungle.jpg" alt="Ancient Daintree tropical jungle ferns beside a turquoise creek"></div>
+     <div class="group d22">
+     <a href="https://youtu.be/vyxoZsGrNzk?si=6QnZMZ-On1MZ9---" target="_blank" rel="noopener noreferrer" aria-label="Watch Daintree Rainforest Jungle &amp; lush river basin preview on YouTube" class="yt-link">
+      <img src="https://img.youtube.com/vi/vyxoZsGrNzk/hqdefault.jpg" alt="Daintree Rainforest Jungle &amp; lush river basin preview" class="yt-thumb" onerror="this.onerror=null;this.src=this.src.replace('/maxresdefault.jpg','/hqdefault.jpg');">
+     </a>
+    </div></div>
+    <div class="d26">
+     <h3 class="h2">Where Ancient Jungle Meets the Coral Reef</h3>
+     <div class="d27">
+      <p class="p3">
+       Clinging to Queensland's tropical coast, the Daintree is a living museum of Gondwanan flora dating back 180 million years. Giant
+       fan palms and primitive ribbonwood trees spill directly onto white-sand beaches bordering the Great Barrier Reef, sheltering
+       southern cassowaries, Boyd's forest dragons, and crystal-clear mountain creeks.
+      </p>
+     </div></div></div></section>
+  <section class="s5">
+   <div class="d19">
+    <h2 class="h4">Darién Gap Jungle</h2>
+    <div class="d20">
+     <div class="d21"><img src="Darién Gap Jungle.jpg" alt="Untamed Darién Gap jungle ridges shrouded in golden morning mist"></div>
+     <div class="group d22">
+     <a href="https://youtu.be/onfunP4SkYY?si=LmCxwT6t419XRn73" target="_blank" rel="noopener noreferrer" aria-label="Watch Darién Gap Jungle &amp; tropical ecosystem preview on YouTube" class="yt-link">
+      <img src="https://img.youtube.com/vi/onfunP4SkYY/hqdefault.jpg" alt="Darién Gap Jungle &amp; tropical ecosystem preview" class="yt-thumb" onerror="this.onerror=null;this.src=this.src.replace('/maxresdefault.jpg','/hqdefault.jpg');">
+     </a>
+    </div></div>
+    <div class="d23">
+     <h3 class="h2">The Unbroken Biological Bridge</h3>
+     <div class="d24">
+      <p class="p3">
+       Straddling the border of Panama and Colombia, the Darién Gap is the sole 100-kilometer break in the Pan-American Highway—a wild
+       tangle of cloud-wrapped peaks, mangrove swamps, and rushing rivers. Because no road crosses its ridges, harpy eagles, bush dogs,
+       and endemic orchids flourish undisturbed across this vital land bridge linking North and South America.
+      </p>
+     </div></div></div></section></section>
+ <section id="rainforest">
+  <section class="s1">
+   <div class="d18">
+    <a class="a5" href="#nature"><span class="ms t4">arrow_back</span> <span>Back to Nature</span></a>
+    <div class="d3">
+     <h1 class="h1">Rainforests — Earth’s Lungs</h1>
+     <p class="p2">
+      Spanning tropical basins and mist-shrouded temperate coasts, Earth’s great rainforests cycle freshwater, store vast reservoirs of
+      carbon, and shelter more than half of the planet’s terrestrial species.
+     </p>
+    </div></div></section>
+  <section class="s3">
+   <div class="d19">
+    <h2 class="h4">The Amazon Rainforest</h2>
+    <div class="d28">
+     <div class="d29"><img src="amazon rainforest.jpg" alt="Aerial view of the Amazon rainforest canopy and winding river"></div>
+     <div class="d30"><img src="amazon rainforest 2.jpg" alt="Scarlet macaws perched high in the sunlit Amazon canopy"></div>
     </div>
+    <div class="d31">
+     <p class="p2">
+      Covering over five and a half million square kilometers across nine South American nations, the Amazon is the largest rainforest
+      on Earth. Its towering emerald canopy generates its own rainfall through transpiration, sustaining millions of insect, plant, and
+      vertebrate species—from jaguars and harpy eagles to pink river dolphins navigating flooded várzea forests.
+     </p>
+    </div>
+    <div class="group d32">
+     <a href="https://youtu.be/2Yza91rHSM4?si=j76-b-sPDV4Z4Adp" target="_blank" rel="noopener noreferrer" aria-label="Watch The Amazon Rainforest 4K documentary preview on YouTube" class="yt-link">
+      <img src="https://img.youtube.com/vi/2Yza91rHSM4/hqdefault.jpg" alt="The Amazon Rainforest 4K documentary preview" class="yt-thumb" onerror="this.onerror=null;this.src=this.src.replace('/maxresdefault.jpg','/hqdefault.jpg');">
+     </a>
+    </div></div>
+   <div class="d34"></div>
   </section>
-
-
-  <!-- ================= OCEAN DIRECTORY ================= -->
-  <section id="ocean">
-    <div class="top-bar">
-      <h2>Explore Ocean: Topics Directory</h2>
-      <label for="nav-home" class="btn-back">&larr; Back to Home</label>
+  <section class="s3">
+   <div class="d19">
+    <h2 class="h4">The Congo Rainforest</h2>
+    <div class="d28">
+     <div class="d29"><img src="The congo rainforest.jpg" alt="Misty river winding through the dense Congo Basin rainforest"></div>
+     <div class="d30">
+      <img src="The Congo Rainforest 2.jpg" alt="Forest elephant walking beside a sunlit Congo rainforest stream">
+     </div></div>
+    <div class="d31">
+     <p class="p2">
+      Stretching across six Central African countries, the Congo Basin forms the planet’s second-largest tropical rainforest and one of
+      its most vital carbon sinks. Beneath cathedral-like canopies and mineral-rich forest clearings called bais, western lowland
+      gorillas, okapis, bonobos, and forest elephants thrive in deeply interconnected riverine habitats.
+     </p>
     </div>
-    <p class="subtitle">Click any topic card below to open its dedicated article page with facts and imagery.</p>
-    <div class="grid">
-      <label for="sub-ocean-1" class="media-card"><img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=300&q=80"><div class="info"><h4>1.ocdeanic driver</h4><p>Vibrant aquatic life and delicate underwater structures.</p></div></label>
-      <label for="sub-ocean-2" class="media-card"><img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=300&q=80"><div class="info"><h4>2. Midnight Abyss</h4><p>Unexplored depths and bioluminescent species.</p></div></label>
-      <label for="sub-ocean-3" class="media-card"><img src="https://kids.nationalgeographic.com/animals/fish/facts/whale-sharks3.gantle gient </h4><p>Vibrant aquatic life and delicate underwater structures.</p></div></label>
-      <label for="sub-ocean-4" class="media-card"><img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=300&q=80"><div class="info"><h4>4. Sunken History</h4><p>Shipwrecks reclaimed by marine habitats.</p></div></label>
-      <label for="sub-ocean-5" class="media-card"><img src="https://images.unsplash.com/photo-1522069169874-c58ec4b76be5?auto=format&fit=crop&w=300&q=80"><div class="info"><h4>5. Polar Oceans</h4><p>Icebergs and cold-water ecosystems.</p></div></label>
-      <label for="sub-ocean-6" class="media-card"><img src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=300&q=80"><div class="info"><h4>6. Waves & Tides</h4><p>Gravitational forces shaping coastlines.</p></div></label>
-      <label for="sub-ocean-7" class="media-card"><img src="https://images.unsplash.com/photo-1535591273668-578e311295c4?auto=format&fit=crop&w=300&q=80"><div class="info"><h4>7. Apex Predators</h4><p>Sharks and marine ecological balance.</p></div></label>
-      <label for="sub-ocean-8" class="media-card"><img src="https://images.unsplash.com/photo-1507152571995-50e6b1ad1b62?auto=format&fit=crop&w=300&q=80"><div class="info"><h4>8. Marine Mammals</h4><p>Intelligence and communication in dolphins.</p></div></label>
-      <label for="sub-ocean-9" class="media-card"><img src="https://images.unsplash.com/photo-1534067783941-51c9c23ecefd?auto=format&fit=crop&w=300&q=80"><div class="info"><h4>9. Pelagic Drifters</h4><p>Motion and ecology of open-ocean jellyfish.</p></div></label>
-      <label for="sub-ocean-10" class="media-card"><img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=300&q=80"><div class="info"><h4>10. Intertidal Pools</h4><p>Rock pools and coastal sand habitats.</p></div></label>
-    </div>
+    <div class="group d32">
+     <a href="https://youtu.be/x1SXerFqiJU?si=xPSY0rNT5EVx_Dn3" target="_blank" rel="noopener noreferrer" aria-label="Watch The Congo Rainforest canopy 4K documentary preview on YouTube" class="yt-link">
+      <img src="https://img.youtube.com/vi/x1SXerFqiJU/hqdefault.jpg" alt="The Congo Rainforest canopy 4K documentary preview" class="yt-thumb" onerror="this.onerror=null;this.src=this.src.replace('/maxresdefault.jpg','/hqdefault.jpg');">
+     </a>
+    </div></div>
+   <div class="d34"></div>
   </section>
-
-  <!-- OCEAN SUBPAGES 1 - 10 -->
-  <section id="page-ocean-1"><div class="top-bar"><h2>Coral Reef Ecosystems</h2><label for="nav-ocean" class="btn-back">&larr; Back to Ocean Topics</label></div><div class="article-container"><div class="article-meta">Ocean Chapter 01</div><h2>The Rainforests of the Sea</h2><p class="lead">Coral reefs cover a tiny fraction of the ocean floor, supporting over a quarter of all marine species.</p><img class="article-img" src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=1000&q=80"><p>These complex underwater landscapes are built by millions of tiny polyps locked in a symbiotic relationship with microscopic algae. The algae provide food through photosynthesis while giving the coral its brilliant colors.</p><div class="fact-box"><strong>Did you know?</strong> The Great Barrier Reef is the single largest structure made by living organisms on Earth and can even be seen from space.</div></div></section>
-  <section id="page-ocean-2"><div class="top-bar"><h2>The Midnight Abyss</h2><label for="nav-ocean" class="btn-back">&larr; Back to Ocean Topics</label></div><div class="article-container"><div class="article-meta">Ocean Chapter 02</div><h2>Into the Deepest Trench</h2><p class="lead">Beneath sunlit layers lies a pitch-black world of extreme pressure and freezing cold.</p><img class="article-img" src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1000&q=80"><p>Life in the bathypelagic zone has evolved extraordinary adaptations. Without sunlight, creatures rely on chemosynthesis or biological light displays known as bioluminescence.</p><div class="fact-box"><strong>Fast Fact:</strong> The Mariana Trench reaches a depth of nearly 36,000 feet, deeper than Mount Everest is tall.</div></div></section>
-  <section id="page-ocean-3"><div class="top-bar"><h2>Gentle Giants</h2><label for="nav-ocean" class="btn-back">&larr; Back to Ocean Topics</label></div><div class="article-container"><div class="article-meta">Ocean Chapter 03</div><h2>The Majestic Life of Whales</h2><p class="lead">Whales are among the largest animals ever to have lived on Earth.</p><img class="article-img" src="https://images.unsplash.com/photo-1568048681534-118838d227f2?auto=format&fit=crop&w=1000&q=80"><p>Great whales undertake massive seasonal migrations, traveling thousands of miles between cold feeding grounds and warm breeding sanctuaries.</p><div class="fact-box"><strong>Did you know?</strong> A blue whale's heart is about the size of a small car, and its tongue can weigh as much as an entire adult elephant.</div></div></section>
-  <section id="page-ocean-4"><div class="top-bar"><h2>Sunken History</h2><label for="nav-ocean" class="btn-back">&larr; Back to Ocean Topics</label></div><div class="article-container"><div class="article-meta">Ocean Chapter 04</div><h2>Shipwrecks and Artificial Reefs</h2><p class="lead">When human vessels rest on the ocean floor, nature transforms metal into sanctuaries.</p><img class="article-img" src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1000&q=80"><p>Sunken ships serve as historical time capsules while offering hard substrates where barnacles and corals attach, attracting schools of fish.</p><div class="fact-box"><strong>Fast Fact:</strong> Shipwrecks create micro-habitats that often increase local fish populations by up to tenfold.</div></div></section>
-  <section id="page-ocean-5"><div class="top-bar"><h2>Polar Oceans</h2><label for="nav-ocean" class="btn-back">&larr; Back to Ocean Topics</label></div><div class="article-container"><div class="article-meta">Ocean Chapter 05</div><h2>Life Beneath Arctic Ice</h2><p class="lead">Freezing polar waters support remarkable biological communities adapted to sub-zero conditions.</p><img class="article-img" src="https://images.unsplash.com/photo-1522069169874-c58ec4b76be5?auto=format&fit=crop&w=1000&q=80"><p>Beneath floating sea ice sheets, microscopic algae thrive during long summer hours, fueling krill, fish, seals, and polar mammals.</p><div class="fact-box"><strong>Did you know?</strong> Antarctic ice contains roughly 90% of the world's fresh water and acts as Earth's primary climate cooler.</div></div></section>
-  <section id="page-ocean-6"><div class="top-bar"><h2>Waves and Tides</h2><label for="nav-ocean" class="btn-back">&larr; Back to Ocean Topics</label></div><div class="article-container"><div class="article-meta">Ocean Chapter 06</div><h2>The Dynamic Rhythm of Shores</h2><p class="lead">Driven by wind energy and lunar gravity, ocean waters remain in constant motion.</p><img class="article-img" src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=1000&q=80"><p>Tidal cycles shape intertidal zones where creatures must adapt to alternating periods of submersion and air exposure.</p><div class="fact-box"><strong>Fast Fact:</strong> Tidal energy can be harnessed into clean electricity without burning fossil fuels or producing waste.</div></div></section>
-  <section id="page-ocean-7"><div class="top-bar"><h2>Apex Predators</h2><label for="nav-ocean" class="btn-back">&larr; Back to Ocean Topics</label></div><div class="article-container"><div class="article-meta">Ocean Chapter 07</div><h2>Guardians of the Marine Chain</h2><p class="lead">Sharks maintain balance across ocean ecosystems by weeding out weak or sick prey.</p><img class="article-img" src="https://images.unsplash.com/photo-1535591273668-578e311295c4?auto=format&fit=crop&w=1000&q=80"><p>Sharks possess acute sensory organs capable of tracking electromagnetic fields and tiny vibrations in pitch-black waters.</p><div class="fact-box"><strong>Did you know?</strong> Sharks have existed on Earth for over 400 million years, predating both dinosaurs and trees.</div></div></section>
-  <section id="page-ocean-8"><div class="top-bar"><h2>Marine Mammals</h2><label for="nav-ocean" class="btn-back">&larr; Back to Ocean Topics</label></div><div class="article-container"><div class="article-meta">Ocean Chapter 08</div><h2>Intelligence in the Waves</h2><p class="lead">Dolphins live in tight-knit societies characterized by high cognitive abilities and echolocation.</p><img class="article-img" src="https://images.unsplash.com/photo-1507152571995-50e6b1ad1b62?auto=format&fit=crop&w=1000&q=80"><p>Using sophisticated clicking sounds to map their environment, dolphins hunt cooperatively and display complex communication.</p><div class="fact-box"><strong>Fast Fact:</strong> Dolphins are one of the few animal species capable of recognizing themselves in a mirror.</div></div></section>
-  <section id="page-ocean-9"><div class="top-bar"><h2>Pelagic Drifters</h2><label for="nav-ocean" class="btn-back">&larr; Back to Ocean Topics</label></div><div class="article-container"><div class="article-meta">Ocean Chapter 09</div><h2>The Hypnotic World of Jellyfish</h2><p class="lead">Drifting effortlessly on currents, jellyfish represent some of the oldest multi-organ animals on Earth.</p><img class="article-img" src="https://images.unsplash.com/photo-1534067783941-51c9c23ecefd?auto=format&fit=crop&w=1000&q=80"><p>With translucent pulsing bells and delicate tentacles, they capture microscopic prey while serving as food for sea turtles.</p><div class="fact-box"><strong>Did you know?</strong> Certain species of jellyfish are biologically immortal, capable of reverting back to their polyp stage.</div></div></section>
-  <section id="page-ocean-10"><div class="top-bar"><h2>Intertidal Pools</h2><label for="nav-ocean" class="btn-back">&larr; Back to Ocean Topics</label></div><div class="article-container"><div class="article-meta">Ocean Chapter 10</div><h2>Life Between Tides</h2><p class="lead">Rock pools exposed twice daily by tides are home to tenacious barnacles, crabs, and sea stars.</p><img class="article-img" src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1000&q=80"><p>Organisms in this zone must withstand pounding surf, scorching sun, and drastic salinity shifts.</p><div class="fact-box"><strong>Fast Fact:</strong> Sea stars can regenerate lost arms, and in some cases, an entire body from just a single ray.</div></div></section>
-
-
-  <!-- ================= NATURE DIRECTORY ================= -->
-  <section id="nature">
-    <div class="top-bar">
-      <h2>Explore Nature: Topics Directory</h2>
-      <label for="nav-home" class="btn-back">&larr; Back to Home</label>
+  <section class="s3">
+   <div class="d19">
+    <h2 class="h4">The Borneo Rainforest</h2>
+    <div class="d28">
+     <div class="d29"><img src="The Borneo Rainforest.jpg" alt="Towering dipterocarp trees and sunlit ferns in Borneo"></div>
+     <div class="d30"><img src="the burneo 2.jpg" alt="Wild orangutan swinging through the Borneo rainforest canopy"></div>
     </div>
-    <p class="subtitle">Click any nature topic below to open its dedicated article page.</p>
-    <div class="grid">
-      <label for="sub-nature-1" class="media-card"><img src="https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=300&q=80"><div class="info"><h4>1. Ancient Forests</h4><p>Lush green canopies and tranquil trails.</p></div></label>
-      <label for="sub-nature-2" class="media-card"><img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=300&q=80"><div class="info"><h4>2. Alpine Mountains</h4><p>Majestic rocky peaks above the clouds.</p></div></label>
-      <label for="sub-nature-3" class="media-card"><img src="https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?auto=format&fit=crop&w=300&q=80"><div class="info"><h4>3. Desert Dunes</h4><p>Vast golden sand under open skies.</p></div></label>
-      <label for="sub-nature-4" class="media-card"><img src="https://images.unsplash.com/photo-1432405972618-fb60b017058f?auto=format&fit=crop&w=300&q=80"><div class="info"><h4>4. Rivers & Falls</h4><p>Cascading freshwaters in wild valleys.</p></div></label>
-      <label for="sub-nature-5" class="media-card"><img src="https://images.unsplash.com/photo-1511497584788-876761142212?auto=format&fit=crop&w=300&q=80"><div class="info"><h4>5. Rainforests</h4><p>Biodiverse jungles pulsing with wildlife.</p></div></label>
-      <label for="sub-nature-6" class="media-card"><img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=300&q=80"><div class="info"><h4>6. Savanna Plains</h4><p>Expansive grasslands and migratory herds.</p></div></label>
-      <label for="sub-nature-7" class="media-card"><img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=300&q=80"><div class="info"><h4>7. Hidden Valleys</h4><p>Serene pockets of wildflowers.</p></div></label>
-      <label for="sub-nature-8" class="media-card"><img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=300&q=80"><div class="info"><h4>8. Northern Tundra</h4><p>Cold permafrost landscapes.</p></div></label>
-      <label for="sub-nature-9" class="media-card"><img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=300&q=80"><div class="info"><h4>9. Canyons</h4><p>Multi-layered stone strata.</p></div></label>
-      <label for="sub-nature-10" class="media-card"><img src="https://images.unsplash.com/photo-1542224566-6e85f2e6772f?auto=format&fit=crop&w=300&q=80"><div class="info"><h4>10. Autumn Woods</h4><p>Crimson canopies of seasonal change.</p></div></label>
+    <div class="d31">
+     <p class="p2">
+      Estimated at 140 million years old, the lowland rainforest of Borneo is among the oldest continuous ecosystems on Earth. Dominated
+      by colossal dipterocarp trees soaring over seventy meters high, this island sanctuary shelters wild orangutans, clouded leopards,
+      pygmy elephants, and gliding frogs across mist-draped limestone valleys.
+     </p>
     </div>
+    <div class="group d32">
+     <a href="https://youtu.be/DW-vktCDrrs?si=m317r9CRCxXujCJR" target="_blank" rel="noopener noreferrer" aria-label="Watch The Borneo Rainforest ecosystem documentary preview on YouTube" class="yt-link">
+      <img src="https://img.youtube.com/vi/DW-vktCDrrs/hqdefault.jpg" alt="The Borneo Rainforest ecosystem documentary preview" class="yt-thumb" onerror="this.onerror=null;this.src=this.src.replace('/maxresdefault.jpg','/hqdefault.jpg');">
+     </a>
+    </div></div>
+   <div class="d34"></div>
   </section>
-
-  <!-- NATURE SUBPAGES 1 - 10 -->
-  <section id="page-nature-1"><div class="top-bar"><h2>Ancient Forests</h2><label for="nav-nature" class="btn-back">&larr; Back to Nature Topics</label></div><div class="article-container"><div class="article-meta">Nature Chapter 01</div><h2>Sanctuaries of Green Canopies</h2><p class="lead">Forests are the lungs of our planet, filtering air and providing peaceful habitats.</p><img class="article-img" src="https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1000&q=80"><p>Walking through an ancient woodland reveals old-growth trees communicating through underground fungal networks, sharing nutrients and distress signals.</p><div class="fact-box"><strong>Did you know?</strong> Trees in a forest can share carbon and nutrients with younger saplings through vast underground mycorrhizal networks.</div></div></section>
-  <section id="page-nature-2"><div class="top-bar"><h2>Alpine Mountains</h2><label for="nav-nature" class="btn-back">&larr; Back to Nature Topics</label></div><div class="article-container"><div class="article-meta">Nature Chapter 02</div><h2>Peaks Reaching the Sky</h2><p class="lead">Formed by tectonic collisions, mountain ranges tower above the landscape like rugged sentinels.</p><img class="article-img" src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1000&q=80"><p>As elevation increases, weather patterns change dramatically, giving rise to distinct climate zones from pine forests to snowy peaks.</p><div class="fact-box"><strong>Fast Fact:</strong> Mountains cover roughly one-quarter of the Earth's land surface and are home to over 10% of the human population.</div></div></section>
-  <section id="page-nature-3"><div class="top-bar"><h2>Desert Dunes</h2><label for="nav-nature" class="btn-back">&larr; Back to Nature Topics</label></div><div class="article-container"><div class="article-meta">Nature Chapter 03</div><h2>The Beauty of Arid Lands</h2><p class="lead">Deserts harbor remarkably resilient life forms adapted to extreme dryness.</p><img class="article-img" src="https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?auto=format&fit=crop&w=1000&q=80"><p>Shifting golden sand dunes sculpted by wind currents create mesmerizing geometric patterns across vast horizons under crystal clear skies.</p><div class="fact-box"><strong>Did you know?</strong> Deserts can be cold as well as hot; Antarctica is technically classified as the world's largest desert.</div></div></section>
-  <section id="page-nature-4"><div class="top-bar"><h2>Rivers & Falls</h2><label for="nav-nature" class="btn-back">&larr; Back to Nature Topics</label></div><div class="article-container"><div class="article-meta">Nature Chapter 04</div><h2>The Flowing Arteries of Earth</h2><p class="lead">Rivers shape continents, carving deep canyons and sustaining lush riparian zones.</p><img class="article-img" src="https://images.unsplash.com/photo-1432405972618-fb60b017058f?auto=format&fit=crop&w=1000&q=80"><p>Waterfalls represent dramatic moments in a river's flow, releasing roaring kinetic energy and cooling mist into valleys.</p><div class="fact-box"><strong>Fast Fact:</strong> Angel Falls in Venezuela is the world's highest uninterrupted waterfall, dropping 3,212 feet.</div></div></section>
-  <section id="page-nature-5"><div class="top-bar"><h2>Rainforests</h2><label for="nav-nature" class="btn-back">&larr; Back to Nature Topics</label></div><div class="article-container"><div class="article-meta">Nature Chapter 05</div><h2>Explosions of Biodiversity</h2><p class="lead">Tropical rainforests are dense, humid biomes packed with colorful wildlife and medicinal plants.</p><img class="article-img" src="https://images.unsplash.com/photo-1511497584788-876761142212?auto=format&fit=crop&w=1000&q=80"><p>From the forest floor to the upper canopy, every square inch teems with insects, birds, and mammals.</p><div class="fact-box"><strong>Did you know?</strong> Although covering less than 2% of Earth's surface, rainforests house over 50% of all plant and animal species.</div></div></section>
-  <section id="page-nature-6"><div class="top-bar"><h2>Savanna Plains</h2><label for="nav-nature" class="btn-back">&larr; Back to Nature Topics</label></div><div class="article-container"><div class="article-meta">Nature Chapter 06</div><h2>Endless Open Horizons</h2><p class="lead">Characterized by vast rolling plains and scattered acacia trees, grasslands support migratory herds.</p><img class="article-img" src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1000&q=80"><p>Savannas experience distinct wet and dry seasons, triggering incredible seasonal migrations of herbivores and predators.</p><div class="fact-box"><strong>Fast Fact:</strong> The Serengeti migration involves over 1.5 million wildebeest and hundreds of thousands of zebras.</div></div></section>
-  <section id="page-nature-7"><div class="top-bar"><h2>Hidden Valleys</h2><label for="nav-nature" class="btn-back">&larr; Back to Nature Topics</label></div><div class="article-container"><div class="article-meta">Nature Chapter 07</div><h2>Serene Pockets of Wilderness</h2><p class="lead">Tucked between mountain ridges, quiet alpine valleys offer tranquil meadows.</p><img class="article-img" src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=1000&q=80"><p>Protected from harsh winds, these fertile depressions nurture specialized plants and provide safe feeding grounds for wildlife.</p><div class="fact-box"><strong>Did you know?</strong> Isolated mountain valleys often foster endemic species found nowhere else on Earth.</div></div></section>
-  <section id="page-nature-8"><div class="top-bar"><h2>Northern Tundra</h2><label for="nav-nature" class="btn-back">&larr; Back to Nature Topics</label></div><div class="article-container"><div class="article-meta">Nature Chapter 08</div><h2>Permafrost and Resilience</h2><p class="lead">The tundra is a vast, treeless biome where subsoil remains frozen year-round.</p><img class="article-img" src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1000&q=80"><p>During brief summer thaws, low-lying mosses, lichens, and hardy flowering plants burst into colorful growth.</p><div class="fact-box"><strong>Fast Fact:</strong> Tundra ground remains frozen up to 1,500 feet deep in certain Siberian regions.</div></div></section>
-  <section id="page-nature-9"><div class="top-bar"><h2>Canyons</h2><label for="nav-nature" class="btn-back">&larr; Back to Nature Topics</label></div><div class="article-container"><div class="article-meta">Nature Chapter 09</div><h2>Geological Time Carved in Stone</h2><p class="lead">Canyons expose millions of years of history through multicolored rock strata.</p><img class="article-img" src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1000&q=80"><p>The sheer scale of these deep gorges highlights the patient, persistent power of water and wind erosion.</p><div class="fact-box"><strong>Did you know?</strong> The Grand Canyon displays rock layers dating back nearly 2 billion years near its bottom.</div></div></section>
-  <section id="page-nature-10"><div class="top-bar"><h2>Autumn Woods</h2><label for="nav-nature" class="btn-back">&larr; Back to Nature Topics</label></div><div class="article-container"><div class="article-meta">Nature Chapter 10</div><h2>The Symphony of Fall Colors</h2><p class="lead">As summer turns to winter, temperate forests display amber and crimson leaves.</p><img class="article-img" src="https://images.unsplash.com/photo-1542224566-6e85f2e6772f?auto=format&fit=crop&w=1000&q=80"><p>Chlorophyll breaks down to reveal hidden carotenoids, turning hillsides into blazing tapestries of warm color.</p><div class="fact-box"><strong>Fast Fact:</strong> Red and purple leaf colors are caused by sugars trapped in leaves producing anthocyanin pigments.</div></div></section>
-
-
-  <!-- ================= SPACE DIRECTORY ================= -->
-  <section id="space">
-    <div class="top-bar">
-      <h2>Explore Space: Topics Directory</h2>
-      <label for="nav-home" class="btn-back">&larr; Back to Home</label>
+  <section class="s3">
+   <div class="d19">
+    <h2 class="h4">The Daintree Rainforest</h2>
+    <div class="d28">
+     <div class="d29">
+      <img src="The Daintree Rainforest.jpg" alt="Crystal-clear mountain creek flowing through the Daintree Rainforest">
+     </div>
+     <div class="d30">
+      <img src="The Daintree Rainforest 2.jpg" alt="Daintree tropical rainforest meeting the turquoise Coral Sea">
+     </div></div>
+    <div class="d31">
+     <p class="p2">
+      Clinging to Queensland’s tropical northeast coast, Australia’s Daintree is a living museum of Gondwanan flora dating back 180
+      million years. It is the only place on Earth where two World Heritage-listed wonders meet—ancient fan palms and primitive
+      ribbonwood trees spilling directly onto white-sand beaches bordering the Great Barrier Reef.
+     </p>
     </div>
-    <p class="subtitle">Click any space topic below to open its dedicated article page.</p>
-    <div class="grid">
-      <label for="sub-space-1" class="media-card"><img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=300&q=80"><div class="info"><h4>1. Planets & Stars</h4><p>Endless galaxies and stellar nurseries.</p></div></label>
-      <label for="sub-space-2" class="media-card"><img src="https://images.unsplash.com/photo-1522030299830-16b8d3d049fe?auto=format&fit=crop&w=300&q=80"><div class="info"><h4>2. The Moon</h4><p>Silvery lunar companion and craters.</p></div></label>
-      <label for="sub-space-3" class="media-card"><img src="https://images.unsplash.com/photo-1506703719100-a0f3a48c0f86?auto=format&fit=crop&w=300&q=80"><div class="info"><h4>3. Stellar Nebulae</h4><p>Glowing clouds of cosmic gas.</p></div></label>
-      <label for="sub-space-4" class="media-card"><img src="https://images.unsplash.com/photo-1543722530-d2c3201371e7?auto=format&fit=crop&w=300&q=80"><div class="info"><h4>4. Spiral Galaxies</h4><p>Massive pinwheels of billions of stars.</p></div></label>
-      <label for="sub-space-5" class="media-card"><img src="https://images.unsplash.com/photo-1614728894747-a83421e2b9c9?auto=format&fit=crop&w=300&q=80"><div class="info"><h4>5. The Red Planet</h4><p>Martian rovers and ancient riverbeds.</p></div></label>
-      <label for="sub-space-6" class="media-card"><img src="https://images.unsplash.com/photo-1502134249126-9f3755a50d78?auto=format&fit=crop&w=300&q=80"><div class="info"><h4>6. Black Holes</h4><p>Singularities with extreme gravity.</p></div></label>
-      <label for="sub-space-7" class="media-card"><img src="https://images.unsplash.com/photo-1541185933-ef5d8ed016c2?auto=format&fit=crop&w=300&q=80"><div class="info"><h4>7. Solar System</h4><p>Gas giants and inner rocky worlds.</p></div></label>
-      <label for="sub-space-8" class="media-card"><img src="https://images.unsplash.com/photo-1517976487139-d3448f454f42?auto=format&fit=crop&w=300&q=80"><div class="info"><h4>8. Cosmic Aurorae</h4><p>Solar winds lighting up polar skies.</p></div></label>
-      <label for="sub-space-9" class="media-card"><img src="https://images.unsplash.com/photo-1506703719100-a0f3a48c0f86?auto=format&fit=crop&w=300&q=80"><div class="info"><h4>9. Exoplanets</h4><p>Worlds orbiting distant alien stars.</p></div></label>
-      <label for="sub-space-10" class="media-card"><img src="https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=300&q=80"><div class="info"><h4>10. Spaceflight</h4><p>Rockets and humanity's reach.</p></div></label>
-    </div>
+    <div class="group d32">
+     <a href="https://youtu.be/qSm93-hhZGg?si=ElSdVgmoHxpCQ-z6" target="_blank" rel="noopener noreferrer" aria-label="Watch The Daintree Rainforest &amp; river basin documentary preview on YouTube" class="yt-link">
+      <img src="https://img.youtube.com/vi/qSm93-hhZGg/hqdefault.jpg" alt="The Daintree Rainforest &amp; river basin documentary preview" class="yt-thumb" onerror="this.onerror=null;this.src=this.src.replace('/maxresdefault.jpg','/hqdefault.jpg');">
+     </a>
+    </div></div>
+   <div class="d34"></div>
   </section>
-
-  <!-- SPACE SUBPAGES 1 - 10 -->
-  <section id="page-space-1"><div class="top-bar"><h2>Planets & Stars</h2><label for="nav-space" class="btn-back">&larr; Back to Space Topics</label></div><div class="article-container"><div class="article-meta">Space Chapter 01</div><h2>The Endless Cosmic Tapestry</h2><p class="lead">Looking up at a clear night sky connects us to billions of stars and galaxies.</p><img class="article-img" src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1000&q=80"><p>Stars are luminous plasma balls undergoing nuclear fusion, forging heavier elements that seed new solar systems.</p><div class="fact-box"><strong>Did you know?</strong> There are more stars in the observable universe than grains of sand on all of Earth's beaches combined.</div></div></section>
-  <section id="page-space-2"><div class="top-bar"><h2>The Moon</h2><label for="nav-space" class="btn-back">&larr; Back to Space Topics</label></div><div class="article-container"><div class="article-meta">Space Chapter 02</div><h2>Earth's Silvery Companion</h2><p class="lead">Our Moon stabilizes Earth's axial rotation and ocean tides.</p><img class="article-img" src="https://images.unsplash.com/photo-1522030299830-16b8d3d049fe?auto=format&fit=crop&w=1000&q=80"><p>Marked by ancient impact craters, the lunar surface holds pristine geological records of early solar system history.</p><div class="fact-box"><strong>Fast Fact:</strong> Footprints left by Apollo astronauts on the Moon will last millions of years because there is no wind or water erosion.</div></div></section>
-  <section id="page-space-3"><div class="top-bar"><h2>Stellar Nebulae</h2><label for="nav-space" class="btn-back">&larr; Back to Space Topics</label></div><div class="article-container"><div class="article-meta">Space Chapter 03</div><h2>Cosmic Nurseries of Creation</h2><p class="lead">Nebulae are immense glowing clouds of interstellar gas and dust.</p><img class="article-img" src="https://images.unsplash.com/photo-1506703719100-a0f3a48c0f86?auto=format&fit=crop&w=1000&q=80"><p>New stars ignite within these gravitational cores, showcasing complex physics and dynamic stellar birth.</p><div class="fact-box"><strong>Did you know?</strong> The Orion Nebula is a stellar nursery containing over 700 stars in various stages of formation.</div></div></section>
-  <section id="page-space-4"><div class="top-bar"><h2>Spiral Galaxies</h2><label for="nav-space" class="btn-back">&larr; Back to Space Topics</label></div><div class="article-container"><div class="article-meta">Space Chapter 04</div><h2>Galactic Pinwheels in Space</h2><p class="lead">Spiral galaxies feature rotating stellar discs with luminous arms swirling around cores.</p><img class="article-img" src="https://images.unsplash.com/photo-1543722530-d2c3201371e7?auto=format&fit=crop&w=1000&q=80"><p>Billions of stars, planets, and cosmic dust clouds orbit a central galactic core in an exquisite gravitational dance.</p><div class="fact-box"><strong>Fast Fact:</strong> Our Milky Way galaxy is spinning at roughly 168 miles per second.</div></div></section>
-  <section id="page-space-5"><div class="top-bar"><h2>The Red Planet</h2><label for="nav-space" class="btn-back">&larr; Back to Space Topics</label></div><div class="article-container"><div class="article-meta">Space Chapter 05</div><h2>Mars and Rover Expeditions</h2><p class="lead">Mars is a cold, rocky desert world with iron-oxide dust giving it a rusty red color.</p><img class="article-img" src="https://images.unsplash.com/photo-1614728894747-a83421e2b9c9?auto=format&fit=crop&w=1000&q=80"><p>Evidence gathered by robotic rovers suggests that ancient Mars once hosted flowing liquid water and lakes.</p><div class="fact-box"><strong>Did you know?</strong> Sunsets on Mars appear blue due to how the fine Martian dust scatters sunlight.</div></div></section>
-  <section id="page-space-6"><div class="top-bar"><h2>Black Holes</h2><label for="nav-space" class="btn-back">&larr; Back to Space Topics</label></div><div class="article-container"><div class="article-meta">Space Chapter 06</div><h2>Singularities at the Edge of Physics</h2><p class="lead">Black holes have gravity so intense that nothing—not even light—can escape.</p><img class="article-img" src="https://images.unsplash.com/photo-1502134249126-9f3755a50d78?auto=format&fit=crop&w=1000&q=80"><p>Formed from the collapsed cores of massive dying stars, these cosmic anomalies warp space-time fundamentally.</p><div class="fact-box"><strong>Fast Fact:</strong> If you fell into a stellar black hole, gravitational forces would stretch you like spaghetti in a process known as spaghettification.</div></div></section>
-  <section id="page-space-7"><div class="top-bar"><h2>Solar System</h2><label for="nav-space" class="btn-back">&larr; Back to Space Topics</label></div><div class="article-container"><div class="article-meta">Space Chapter 07</div><h2>Planetary Neighbors Around the Sun</h2><p class="lead">Our solar system features four rocky inner worlds and four massive gas giants.</p><img class="article-img" src="https://images.unsplash.com/photo-1541185933-ef5d8ed016c2?auto=format&fit=crop&w=1000&q=80"><p>From Mercury's scorching heat to Neptune's storms, every planet presents unique atmospheric wonders.</p><div class="fact-box"><strong>Did you know?</strong> Jupiter is so large that all other planets in the solar system could fit inside it.</div></div></section>
-  <section id="page-space-8"><div class="top-bar"><h2>Cosmic Aurorae</h2><label for="nav-space" class="btn-back">&larr; Back to Space Topics</label></div><div class="article-container"><div class="article-meta">Space Chapter 08</div><h2>Light Shows Powered by Solar Wind</h2><p class="lead">Aurorae are glowing atmospheric light displays that illuminate polar skies.</p><img class="article-img" src="https://images.unsplash.com/photo-1517976487139-d3448f454f42?auto=format&fit=crop&w=1000&q=80"><p>They occur when charged particles streaming from the sun collide with gas molecules in Earth's magnetic field.</p><div class="fact-box"><strong>Fast Fact:</strong> Aurorae can produce colors ranging from vibrant green and pink to deep violet and red depending on the gas gas involved.</div></div></section>
-  <section id="page-space-9"><div class="top-bar"><h2>Exoplanets</h2><label for="nav-space" class="btn-back">&larr; Back to Space Topics</label></div><div class="article-container"><div class="article-meta">Space Chapter 09</div><h2>Worlds Orbiting Alien Stars</h2><p class="lead">Astronomers have discovered thousands of planets orbiting distant stars.</p><img class="article-img" src="https://images.unsplash.com/photo-1506703719100-a0f3a48c0f86?auto=format&fit=crop&w=1000&q=80"><p>Some exoplanets are scorching hot gas giants while others reside within habitable zones where water could exist.</p><div class="fact-box"><strong>Did you know?</strong> Certain exoplanets are entirely covered by deep global oceans without any dry land.</div></div></section>
-  <section id="page-space-10"><div class="top-bar"><h2>Spaceflight</h2><label for="nav-space" class="btn-back">&larr; Back to Space Topics</label></div><div class="article-container"><div class="article-meta">Space Chapter 10</div><h2>Humanity's Reach Into the Cosmos</h2><p class="lead">Driven by curiosity and innovation, space exploration has evolved to continuous habitation.</p><img class="article-img" src="https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=1000&q=80"><p>Onboard orbiting research laboratories, astronauts conduct critical scientific experiments in microgravity.</p><div class="fact-box"><strong>Fast Fact:</strong> The International Space Station orbits the Earth every 90 minutes, seeing 16 sunrises and sunsets a day.</div></div></section>
-
+  <section class="s3">
+   <div class="d19">
+    <h2 class="h4">The Tongass Temperate Rainforest</h2>
+    <div class="d28">
+     <div class="d29">
+      <img src="The Tongass Temperate Rainforest.jpg" alt="Sitka spruce trees draped in emerald moss with morning sunbeams in Tongass">
+     </div>
+     <div class="d30">
+      <img src="The Tongass Temperate Rainforest 2.jpg" alt="Clear salmon stream winding through mossy boulders in the Tongass rainforest">
+     </div></div>
+    <div class="d31">
+     <p class="p2">
+      Stretching along southeastern Alaska’s fjord-carved coastline, the Tongass is the largest intact temperate rainforest on Earth.
+      Enormous Sitka spruces and western hemlocks wrapped in thick emerald moss capture Pacific mists, sheltering brown bears, bald
+      eagles, and wild salmon runs that nourish the entire forest floor.
+     </p>
+    </div>
+    <div class="group d32">
+     <a href="https://youtu.be/03mZCy-y-yA?si=9e5sBo23gvkb3waA" target="_blank" rel="noopener noreferrer" aria-label="Watch The Tongass Temperate Rainforest landscape documentary preview on YouTube" class="yt-link">
+      <img src="https://img.youtube.com/vi/03mZCy-y-yA/hqdefault.jpg" alt="The Tongass Temperate Rainforest landscape documentary preview" class="yt-thumb" onerror="this.onerror=null;this.src=this.src.replace('/maxresdefault.jpg','/hqdefault.jpg');">
+     </a>
+    </div></div>
+   <div class="d34"></div>
+  </section></section>
+ <section id="rivers">
+  <section class="s1">
+   <div class="d18">
+    <a class="a5" href="#nature"><span class="ms t4">arrow_back</span> <span>Back to Nature</span></a>
+    <div class="d3">
+     <h1 class="h1">Rivers</h1>
+     <p class="p2">
+      From the braided alluvial channels of Bangladesh’s Padma to the canyon-carving Colorado and the ancient Nile, explore six of
+      Earth’s most iconic freshwater arteries.
+     </p>
+    </div></div></section>
+  <section class="s6">
+   <div class="d19">
+    <h2 class="h4">The Padma River</h2>
+    <div class="d20">
+     <div class="d35">
+      <img src="The Padma River.jpg" alt="Traditional wooden boats with colorful sails gliding across the Padma River in Bangladesh">
+     </div>
+     <div class="group d36">
+     <a href="https://youtu.be/7315MR_exg0?si=9ZemggCDBbiRqwLN" target="_blank" rel="noopener noreferrer" aria-label="Watch The Padma River &amp; delta waterways preview on YouTube" class="yt-link">
+      <img src="https://img.youtube.com/vi/7315MR_exg0/hqdefault.jpg" alt="The Padma River &amp; delta waterways preview" class="yt-thumb" onerror="this.onerror=null;this.src=this.src.replace('/maxresdefault.jpg','/hqdefault.jpg');">
+     </a>
+    </div></div>
+    <div class="d37">
+     <p class="p2">
+      Flowing across the heart of Bangladesh as the main distributary of the Ganges, the Padma is one of South Asia’s widest and most
+      dynamic rivers. Its shifting braided channels and fertile silt islands—known locally as chars—sustain millions of farmers and
+      bustling river ports before joining the Meghna estuary on its journey to the Bay of Bengal.
+     </p>
+     <div class="d38">
+      <h3 class="h5">Why It Is Iconic</h3>
+      <p class="p5">
+       Celebrated in Bangladeshi literature, folk songs, and cinema, the Padma is famous for its horizon-wide monsoon expanse, wooden
+       sail-boats, and prized hilsa fisheries—embodying both the beauty and relentless power of the world’s largest river delta.
+      </p>
+     </div></div></div></section>
+  <section class="s7">
+   <div class="d19">
+    <h2 class="h4">The Amazon River</h2>
+    <div class="d20">
+     <div class="d35"><img src="amazon river.jpg" alt="Winding meanders of the Amazon River through emerald rainforest"></div>
+     <div class="group d36">
+     <a href="https://youtu.be/ZmDG3vjAlNA?si=0DXEu8b7O2czZt4t" target="_blank" rel="noopener noreferrer" aria-label="Watch The Amazon River basin 4K documentary preview on YouTube" class="yt-link">
+      <img src="https://img.youtube.com/vi/ZmDG3vjAlNA/hqdefault.jpg" alt="The Amazon River basin 4K documentary preview" class="yt-thumb" onerror="this.onerror=null;this.src=this.src.replace('/maxresdefault.jpg','/hqdefault.jpg');">
+     </a>
+    </div></div>
+    <div class="d37">
+     <p class="p2">
+      Stretching over 6,400 kilometers from the Peruvian Andes to the Atlantic Ocean, the Amazon winds through the heart of South
+      America’s tropical basin. Its seasonal flood pulse submerges thousands of square kilometers of forest, creating an aquatic highway
+      for giant river otters, arapaima, and pink river dolphins.
+     </p>
+     <div class="d38">
+      <h3 class="h5">Why It Is Iconic</h3>
+      <p class="p5">
+       Discharging more freshwater than the next seven largest rivers combined, the Amazon accounts for one-fifth of all river water
+       entering Earth’s oceans and sustains the planet’s richest freshwater biodiversity.
+      </p>
+     </div></div></div></section>
+  <section class="s6">
+   <div class="d19">
+    <h2 class="h4">The Nile River</h2>
+    <div class="d20">
+     <div class="d35">
+      <img src="The Nile River.jpg" alt="White-sailed felucca boats gliding along the Nile River framed by date palms">
+     </div>
+     <div class="group d36">
+     <a href="https://youtu.be/l3xVbrDy5mA?si=nvcXfQfJhKIZdwvW" target="_blank" rel="noopener noreferrer" aria-label="Watch The Nile River | National Geographic documentary preview on YouTube" class="yt-link">
+      <img src="https://img.youtube.com/vi/l3xVbrDy5mA/hqdefault.jpg" alt="The Nile River | National Geographic documentary preview" class="yt-thumb" onerror="this.onerror=null;this.src=this.src.replace('/maxresdefault.jpg','/hqdefault.jpg');">
+     </a>
+    </div></div>
+    <div class="d37">
+     <p class="p2">
+      Fed by the White Nile from Lake Victoria and the Blue Nile from Ethiopia’s highlands, the Nile winds northward for 6,650
+      kilometers across eleven African nations. Its waters carve a verdant corridor of date palms and fertile farmlands straight through
+      the arid Sahara Desert to the Mediterranean Sea.
+     </p>
+     <div class="d38">
+      <h3 class="h5">Why It Is Iconic</h3>
+      <p class="p5">
+       As the cradle of ancient Egyptian civilization, the Nile’s predictable annual floods enabled thousands of years of agriculture,
+       monumental architecture, and timeless river navigation by white-sailed feluccas.
+      </p>
+     </div></div></div></section>
+  <section class="s7">
+   <div class="d19">
+    <h2 class="h4">The Danube River</h2>
+    <div class="d20">
+     <div class="d35"><img src="The Danube River.jpg" alt="Aerial view of the Danube Bend curving around forested hills"></div>
+     <div class="group d36">
+     <a href="https://www.youtube.com/live/R4XJ7eMT_ZY?si=VPSjn00cZ7URJ4uZ" target="_blank" rel="noopener noreferrer" aria-label="Watch The Danube River &amp; valley gorge preview on YouTube" class="yt-link">
+      <img src="https://img.youtube.com/vi/R4XJ7eMT_ZY/hqdefault.jpg" alt="The Danube River &amp; valley gorge preview" class="yt-thumb" onerror="this.onerror=null;this.src=this.src.replace('/maxresdefault.jpg','/hqdefault.jpg');">
+     </a>
+    </div></div>
+    <div class="d37">
+     <p class="p2">
+      Originating in Germany’s Black Forest and emptying into the Black Sea, the Danube winds 2,850 kilometers across Central and
+      Eastern Europe. Along its route, it carves the dramatic Iron Gates limestone gorge and nourishes the vast reed wetlands of the
+      Danube Delta.
+     </p>
+     <div class="d38">
+      <h3 class="h5">Why It Is Iconic</h3>
+      <p class="p5">
+       The Danube flows through ten countries and four capital cities—more nations than any other river on Earth—linking diverse European
+       cultures, historic trade routes, and one of Europe’s premier bird sanctuaries.
+      </p>
+     </div></div></div></section>
+  <section class="s6">
+   <div class="d19">
+    <h2 class="h4">The Colorado River</h2>
+    <div class="d20">
+     <div class="d35">
+      <img src="The Colorado River.jpg" alt="Emerald Colorado River winding deep inside the red-rock Grand Canyon">
+     </div>
+     <div class="group d36">
+     <a href="https://www.youtube.com/live/BVIP7QQNy00?si=47XS5StFur6o591L" target="_blank" rel="noopener noreferrer" aria-label="Watch The Colorado River &amp; canyon system preview on YouTube" class="yt-link">
+      <img src="https://img.youtube.com/vi/BVIP7QQNy00/hqdefault.jpg" alt="The Colorado River &amp; canyon system preview" class="yt-thumb" onerror="this.onerror=null;this.src=this.src.replace('/maxresdefault.jpg','/hqdefault.jpg');">
+     </a>
+    </div></div>
+    <div class="d37">
+     <p class="p2">
+      Born in the snowmelt of the Rocky Mountains, the Colorado River winds 2,330 kilometers across the arid American Southwest. Its
+      emerald waters thread through deep desert gorges, sustaining vibrant riparian oases and dramatic slot canyons.
+     </p>
+     <div class="d38">
+      <h3 class="h5">Why It Is Iconic</h3>
+      <p class="p5">
+       Over millions of years, the Colorado River’s relentless erosion sliced through two billion years of geological strata to sculpt
+       the Grand Canyon—one of the world’s most awe-inspiring natural wonders.
+      </p>
+     </div></div></div></section>
+  <section class="s8">
+   <div class="d19">
+    <h2 class="h4">The Congo River</h2>
+    <div class="d20">
+     <div class="d35">
+      <img src="The Congo River.jpg" alt="Misty emerald waters of the Congo River winding through Central African rainforest">
+     </div>
+     <div class="group d36">
+     <a href="https://youtu.be/pueovpP-V9w?si=nNgYgXIGOssjXLkh" target="_blank" rel="noopener noreferrer" aria-label="Watch The Congo River &amp; tropical forest basin preview on YouTube" class="yt-link">
+      <img src="https://img.youtube.com/vi/pueovpP-V9w/hqdefault.jpg" alt="The Congo River &amp; tropical forest basin preview" class="yt-thumb" onerror="this.onerror=null;this.src=this.src.replace('/maxresdefault.jpg','/hqdefault.jpg');">
+     </a>
+    </div></div>
+    <div class="d37">
+     <p class="p2">
+      Arcing 4,700 kilometers across Central Africa, the Congo River crosses the Equator twice as it gathers tributaries from the
+      world’s second-largest tropical rainforest. Its turbulent lower reaches plunge through thunderous cataracts before meeting the
+      Atlantic Ocean.
+     </p>
+     <div class="d38">
+      <h3 class="h5">Why It Is Iconic</h3>
+      <p class="p5">
+       Measured at over 220 meters deep in places, the Congo is the deepest river on Earth—creating isolated underwater canyons where
+       evolutionary forces have produced species found nowhere else.
+      </p>
+     </div></div></div></section></section>
+ <section id="space">
+  <section class="d2">
+   <div class="d13">
+    <h1 class="h1">Explore the cosmos beyond Earth</h1>
+    <p class="p2">Journey from ringed gas giants and landmark robotic missions to the luminous spiral arms of our Milky Way galaxy.</p>
+   </div>
+   <article class="c3">
+    <div class="d39"><img src="platets.jpeg" alt="Saturn and its illuminated icy rings suspended in deep space"></div>
+    <div class="d40">
+     <span class="t12">Solar System &amp; Exoplanets</span>
+     <h2 class="h4">Planets</h2>
+     <p class="p2">
+      Discover scorching rocky worlds, swirling gas giants crowned by icy rings, subsurface ocean moons, and thousands of distant
+      exoplanets orbiting alien suns.
+     </p>
+     <div class="d41"><a class="a4" href="#planets"><span>Click for more info</span> <span class="ms t4">arrow_forward</span></a></div>
+    </div></article></section>
+  <section class="s9">
+   <div class="d2">
+    <div class="d42">
+     <span class="t12">Humanity’s Reach</span>
+     <h2 class="h4">Space Missions</h2>
+     <p class="p2">
+      Pioneering voyages that carried human footprints to the Moon, robotic labs across Mars, and deep-field telescopes to the dawn of
+      time.
+     </p>
+    </div>
+    <div class="d43">
+     <article class="c4">
+      <div>
+       <div class="d44">
+        <img src="Apollo 11 Moon Landing.jpg" alt="Apollo 11 astronaut on the lunar surface with Earth rising in the distance">
+       </div>
+       <div class="d45">
+        <span class="t12">Lunar Exploration • 1969</span>
+        <h3 class="h6">Apollo 11 Moon Landing</h3>
+        <p class="p5">
+         The historic crewed expedition that first landed humans on the Sea of Tranquility and returned priceless lunar samples to Earth.
+        </p>
+       </div></div></article>
+     <article class="c4">
+      <div>
+       <div class="d44">
+        <img src="Mars Perseverance Rover.jpg" alt="Mars Perseverance rover traversing red-rock terrain in Jezero Crater">
+       </div>
+       <div class="d45">
+        <span class="t12">Red Planet • Jezero Crater</span>
+        <h3 class="h6">Mars Perseverance Rover</h3>
+        <p class="p5">
+         Exploring an ancient Martian lakebed to study past habitability, test oxygen production, and cache rock cores for return to Earth.
+        </p>
+       </div></div></article>
+     <article class="c4">
+      <div>
+       <div class="d44"><img src="Webb Space Telescope.jpg" alt="Luminous star-forming nebula captured in deep space"></div>
+       <div class="d45">
+        <span class="t12">Deep-Field Observatory</span>
+        <h3 class="h6">Webb Space Telescope</h3>
+        <p class="p5">
+         Peering through cosmic dust in infrared light to reveal stellar nurseries, exoplanet atmospheres, and the earliest galaxies.
+        </p>
+       </div></div></article></div></div></section>
+  <section class="s10">
+   <div class="d2">
+    <div class="d3"><span class="t13">Galaxy • Our Cosmic Home</span> <h2 class="h7">The Milky Way &amp; Beyond</h2></div>
+    <div class="d46">
+     <img src="The Milky Way & Beyond.jpg" alt="Expansive view of the Milky Way galaxy stretching across a deep-space starfield" class="m4">
+    </div>
+    <div class="d47">
+     <div class="d48">
+      <p class="p6">
+       Our solar system resides in the Orion Spur of the Milky Way, a barred spiral galaxy spanning more than 100,000 light-years across
+       and containing an estimated 100 to 400 billion stars. At its luminous center lies Sagittarius A*, a supermassive black hole four
+       million times the mass of our Sun, anchoring sweeping arms of glowing nebulae, star clusters, and dark interstellar dust.
+      </p>
+      <p class="p7">
+       Yet the Milky Way is only one island universe among hundreds of billions. Together with our nearest major spiral neighbor,
+       Andromeda, and dozens of dwarf galaxies, we belong to the Local Group—part of an ever-expanding cosmic web of elliptical, spiral,
+       and irregular galaxies stretching across observable spacetime.
+      </p>
+     </div>
+     <div class="d49">
+      <div class="group d50">
+     <a href="https://youtu.be/x896_J1k8rM?si=Uro4bwYN2WdBAVJS" target="_blank" rel="noopener noreferrer" aria-label="Watch Inside the Milky Way | National Geographic video preview on YouTube" class="yt-link">
+      <img src="https://img.youtube.com/vi/x896_J1k8rM/hqdefault.jpg" alt="Inside the Milky Way | National Geographic video preview" class="yt-thumb" onerror="this.onerror=null;this.src=this.src.replace('/maxresdefault.jpg','/hqdefault.jpg');">
+     </a>
+    </div></div></div></div></section></section>
+ <section id="planets">
+  <section class="d2">
+   <div class="d13">
+    <a class="a6" href="#space"><span class="ms t4">arrow_back</span> <span>Back to Space</span></a>
+    <h1 class="h1">Eight worlds of our solar system</h1>
+    <p class="p8">
+     From sun-scorched terrestrial neighbors to windswept ice giants at the edge of the Kuiper Belt, explore every planet orbiting our
+     Sun.
+    </p>
+   </div>
+   <div class="d14">
+    <article class="group c5">
+     <div class="d52">
+      <img src="murcury.jpg" alt="Mercury suspended in deep space showing its heavily cratered gray rocky surface" class="m1">
+     </div>
+     <div class="d53">
+      <span class="t14">1st Planet • 0.39 AU from Sun</span>
+      <h2 class="h2">Mercury</h2>
+      <p class="p8">
+       The smallest and innermost planet whips around the Sun in just 88 Earth days. Without a thick atmosphere to trap heat, its
+       cratered silicate crust swings from scorching 430 °C daytime highs to -180 °C nights.
+      </p>
+     </div></article>
+    <article class="group c5">
+     <div class="d52">
+      <img src="Venus.jpg" alt="Venus wrapped in dense golden-amber sulfuric acid cloud bands in deep space" class="m1">
+     </div>
+     <div class="d53">
+      <span class="t14">2nd Planet • 0.72 AU from Sun</span>
+      <h2 class="h2">Venus</h2>
+      <p class="p8">
+       Often called Earth’s twin in size and mass, Venus is shrouded in toxic carbon dioxide and sulfuric acid clouds that drive a
+       runaway greenhouse effect—making its volcanic plains hotter than any other planet.
+      </p>
+     </div></article>
+    <article class="group c5">
+     <div class="d52">
+      <img src="Earth.jpg" alt="Sunlit Earth from space showing sapphire oceans, swirling white clouds, and continental landmasses" class="m1">
+     </div>
+     <div class="d53">
+      <span class="t14">3rd Planet • 1.00 AU from Sun</span>
+      <h2 class="h2">Earth</h2>
+      <p class="p8">
+       Positioned squarely within the Sun’s habitable zone, Earth is the only known world with liquid surface oceans, plate tectonics,
+       and a protective magnetosphere sustaining a vast biosphere of life.
+      </p>
+     </div></article>
+    <article class="group c5">
+     <div class="d52">
+      <img src="Mars.jpg" alt="Mars showing rusty iron-oxide deserts, canyon scars, and white polar ice caps" class="m1">
+     </div>
+     <div class="d53">
+      <span class="t14">4th Planet • 1.52 AU from Sun</span>
+      <h2 class="h2">Mars</h2>
+      <p class="p8">
+       The Red Planet hosts Olympus Mons, the tallest volcano in the solar system, alongside ancient river deltas and polar ice caps that
+       preserve clues to a wetter, warmer past billions of years ago.
+      </p>
+     </div></article>
+    <article class="group c5">
+     <div class="d52">
+      <img src="Jupiter.jpg" alt="Jupiter displaying swirling cream and ochre cloud belts and the Great Red Spot storm" class="m1">
+     </div>
+     <div class="d53">
+      <span class="t14">5th Planet • 5.20 AU from Sun</span>
+      <h2 class="h2">Jupiter</h2>
+      <p class="p8">
+       More massive than all other planets combined, this hydrogen-and-helium gas giant spins in under ten hours—sculpting turbulent
+       cloud belts and the centuries-old Great Red Spot anticyclone.
+      </p>
+     </div></article>
+    <article class="group c5">
+     <div class="d52">
+      <img src="Saturn.jpg" alt="Saturn surrounded by luminous icy rings in deep space" class="m1">
+     </div>
+     <div class="d53">
+      <span class="t14">6th Planet • 9.58 AU from Sun</span>
+      <h2 class="h2">Saturn</h2>
+      <p class="p8">
+       Adorned by an expansive ring system of billions of water-ice and rock particles spanning 282,000 kilometers, Saturn is also
+       orbited by ocean-bearing Enceladus and haze-wrapped Titan.
+      </p>
+     </div></article>
+    <article class="group c5">
+     <div class="d52">
+      <img src="uranus.jpg" alt="Uranus glowing in pale cyan-aquamarine with a faint vertical ring system" class="m1">
+     </div>
+     <div class="d53">
+      <span class="t14">7th Planet • 19.2 AU from Sun</span>
+      <h2 class="h2">Uranus</h2>
+      <p class="p8">
+       Tilted 98 degrees onto its side, this pale cyan ice giant appears to roll around the Sun—experiencing 42-year-long polar summers
+       and winters beneath a frigid methane-rich atmosphere.
+      </p>
+     </div></article>
+    <article class="group c5">
+     <div class="d52">
+      <img src="Neptune.jpg" alt="Neptune in deep cobalt blue with high-altitude white methane cloud streaks" class="m1">
+     </div>
+     <div class="d53">
+      <span class="t14">8th Planet • 30.1 AU from Sun</span>
+      <h2 class="h2">Neptune</h2>
+      <p class="p8">
+       The farthest major planet takes 165 Earth years to complete one orbit. Powered by internal heat, supersonic winds exceeding 2,000
+       kilometers per hour sweep across its cobalt-blue clouds.
+      </p>
+     </div></article></div></section>
+  <section class="s10">
+   <div class="d2">
+    <div class="d42">
+     <span class="t13">Suggested Documentary</span>
+     <h2 class="h7">Grand Tour: All Eight Planets</h2>
+     <p class="p9">
+      Watch a visual journey across 4.5 billion kilometers of space—comparing the scale, atmospheres, and orbital rhythms of every
+      planet in our solar system.
+     </p>
+    </div>
+    <div class="group d54">
+     <a href="https://youtu.be/lcZTcfdZ3Ow?si=O6cb22Lq-lfu0Q9P" target="_blank" rel="noopener noreferrer" aria-label="Watch Solar System 101 | National Geographic video preview on YouTube" class="yt-link">
+      <img src="https://img.youtube.com/vi/lcZTcfdZ3Ow/hqdefault.jpg" alt="Solar System 101 | National Geographic video preview" class="yt-thumb" onerror="this.onerror=null;this.src=this.src.replace('/maxresdefault.jpg','/hqdefault.jpg');">
+     </a>
+    </div></div></section></section>
+ <section id="ocean">
+  <section class="s11">
+   <div class="d2">
+    <div class="d3">
+     <span class="t18">71% of Earth • Mariana Trench 10,984 m</span>
+     <h1 class="h8">The Deep &amp; Documentaries</h1>
+     <p class="p9">
+      Descend from wind-swept twilight swells to uncharted abyssal canyons—an editorial expedition through Earth’s vast marine frontier.
+     </p>
+    </div>
+    <a class="group a7" href="#sea-creatures">
+     <div class="d57">
+      <img src="sea animals.jpg" alt="Luminous bioluminescent jellyfish drifting through dark cobalt ocean depths" class="m1">
+     </div>
+     <div class="d40">
+      <span class="t12">Marine Wildlife • Featured Realm</span>
+      <h2 class="h4">Sea Animals</h2>
+      <p class="p8">
+       Encounter bioluminescent drifters, elusive giant squid, deep-diving whales, and lantern-jawed predators adapted to life beneath
+       the waves.
+      </p>
+      <div class="d41"><span class="t19"><span>Explore Sea Animals</span> <span class="ms t4">arrow_forward</span></span></div>
+     </div>
+    </a>
+   </div></section>
+  <section class="s1">
+   <div class="d58"><img src="sea surface.jpg" alt="Full-width view of the moody deep-blue open ocean surface at twilight"></div>
+   <div class="d59">
+    <div class="d60"><h2 class="h1">Sea Surface</h2></div>
+    <div class="d48">
+     <p class="p10">Where atmosphere meets liquid frontier, solar energy and trade winds drive the planetary engine of life.</p>
+     <p class="p8">
+      This sunlit upper skin absorbs more than ninety percent of Earth’s excess heat and produces half of the oxygen we breathe. Vast
+      gyres, plankton blooms, and shimmering coral archipelagos thrive in this thin, restless boundary between sky and abyss.
+     </p>
+    </div></div></section>
+  <section class="s12">
+   <div class="d2">
+    <div class="d42">
+     <h2 class="h4">Deep Sea</h2>
+     <p class="p8">
+      Beyond the reach of sunlight, pressure climbs past 400 atmospheres and temperatures drop near freezing across submerged mountain
+      ranges and sheer trenches.
+     </p>
+    </div>
+    <div class="d61">
+     <div class="d62">
+      <img src="deeop sea.jpg" alt="Deep sapphire ocean waters descending into a shadowy underwater trench">
+     </div>
+     <div class="group d63">
+     <a href="https://youtu.be/EF8C4v7JIbA?si=n2d-lTFNn3y5fzKI" target="_blank" rel="noopener noreferrer" aria-label="Watch Deep Sea | OceanXplorers | Nat Geo Animals preview on YouTube" class="yt-link">
+      <img src="https://img.youtube.com/vi/EF8C4v7JIbA/hqdefault.jpg" alt="Deep Sea | OceanXplorers | Nat Geo Animals preview" class="yt-thumb" onerror="this.onerror=null;this.src=this.src.replace('/maxresdefault.jpg','/hqdefault.jpg');">
+     </a>
+    </div></div></div></section>
+  <section class="s11">
+   <div class="d2">
+    <div class="d42">
+     <span class="t13">Maritime Forces &amp; Catastrophes</span>
+     <h2 class="h7">Disasters</h2>
+     <p class="p9">
+      Subsea earthquakes unleash towering tsunamis, cyclonic storm surges reshape coastlines overnight, and unforgiving swells have
+      claimed historic vessels to the seafloor.
+     </p>
+    </div>
+    <div class="d61">
+     <div class="d65">
+      <img src="titanic.webp" alt="Dramatic cyclonic storm surge and towering dark-blue ocean swells crashing under storm clouds">
+     </div>
+     <div class="group d66">
+     <a href="https://youtu.be/7RRZabOLfrQ?si=vuf-0ah6vxHkFrN2" target="_blank" rel="noopener noreferrer" aria-label="Watch Disasters &amp; deep ocean | Nat Geo Animals preview on YouTube" class="yt-link">
+      <img src="https://img.youtube.com/vi/7RRZabOLfrQ/hqdefault.jpg" alt="Disasters &amp; deep ocean | Nat Geo Animals preview" class="yt-thumb" onerror="this.onerror=null;this.src=this.src.replace('/maxresdefault.jpg','/hqdefault.jpg');">
+     </a>
+    </div></div></div></section>
+  <section class="s1">
+   <div class="d2">
+    <div class="d67"><img src="unexplored sea.jpg" alt="Deep-sea submersible shining a beam into an uncharted abyssal canyon"></div>
+    <div class="d47">
+     <div class="d48">
+      <span class="t14">80%+ Unmapped • The Case for Exploration</span>
+      <h2 class="h1">Unexplored</h2>
+      <p class="p10">
+       We hold sharper maps of Mars and the Moon than of our own ocean floor—yet the deep sea holds the keys to climate resilience, novel
+       medicines, and Earth’s earliest life.
+      </p>
+      <p class="p8">
+       Investing in autonomous sonar mapping and non-invasive submersibles lets us chart hydrothermal vents, seamounts, and fragile
+       abyssal ecosystems before industrial extraction reaches them first.
+      </p>
+     </div>
+     <div class="group d68">
+     <a href="https://youtu.be/6M_14zBY9sE?si=Co8KxVC39JE10gIw" target="_blank" rel="noopener noreferrer" aria-label="Watch Unexplored deep ocean bioluminescence preview on YouTube" class="yt-link">
+      <img src="https://img.youtube.com/vi/6M_14zBY9sE/hqdefault.jpg" alt="Unexplored deep ocean bioluminescence preview" class="yt-thumb" onerror="this.onerror=null;this.src=this.src.replace('/maxresdefault.jpg','/hqdefault.jpg');">
+     </a>
+    </div></div></div></section>
+  <section class="s10">
+   <div class="d2">
+    <div class="d42">
+     <span class="t13">Extreme Oceanic Conditions</span>
+     <h2 class="h7">Sea Phenomena</h2>
+     <p class="p9">
+      Witness towering thirty-meter rogue waves forged by colliding currents, electric-blue bioluminescent surf, and freezing polar
+      brinicles descending toward the seabed.
+     </p>
+    </div>
+    <div class="d43">
+     <article class="c6">
+      <div class="d69"><img src="big waves.jpg" alt="Towering cobalt rogue wave cresting in open ocean"></div>
+      <div class="d70">
+       <h3 class="h9">Rogue Waves</h3>
+       <p class="p11">Walls of water rising over twice the surrounding swell height when storm trains and strong currents collide.</p>
+      </div></article>
+     <article class="c6">
+      <div class="d69"><img src="sea glowy.jpg" alt="Electric-blue bioluminescent waves glowing along a dark shoreline"></div>
+      <div class="d70">
+       <h3 class="h9">Bioluminescent Surf</h3>
+       <p class="p11">Billions of microscopic dinoflagellates igniting breaking waves with cold, electric-blue light at night.</p>
+      </div></article>
+     <article class="c6">
+      <div class="d69"><img src="Polar Brinicles.jpg" alt="Icy polar brinicle finger of death descending beneath sea ice"></div>
+      <div class="d70">
+       <h3 class="h9">Polar Brinicles</h3>
+       <p class="p11">Super-cooled plumes of dense brine sinking beneath Antarctic sea ice and freezing everything they touch.</p>
+      </div></article></div>
+    <div class="group d71">
+     <a href="https://youtu.be/RP0rSRlIqbE?si=hPCg2jIdvR7dKM7s" target="_blank" rel="noopener noreferrer" aria-label="Watch Sea Phenomena &amp; ocean currents | Nat Geo Animals preview on YouTube" class="yt-link">
+      <img src="https://img.youtube.com/vi/RP0rSRlIqbE/hqdefault.jpg" alt="Sea Phenomena &amp; ocean currents | Nat Geo Animals preview" class="yt-thumb" onerror="this.onerror=null;this.src=this.src.replace('/maxresdefault.jpg','/hqdefault.jpg');">
+     </a>
+    </div></div></section></section>
+ <section id="sea-creatures">
+  <section class="s1">
+   <div class="d72">
+    <a class="a8" href="#ocean"><span class="ms t4">arrow_back</span> <span>Back to Ocean</span></a>
+    <h1 class="h10">Sea Creatures</h1>
+    <p class="p12">
+     From apex pelagic hunters and shape-shifting octopuses to glowing deep-sea drifters, explore the vibrant lifeforms thriving
+     beneath the waves.
+    </p>
+   </div></section>
+  <section class="s13">
+   <div class="d2">
+    <div class="d73">
+     <div class="d74"><h2 class="h11">Hunters</h2></div>
+     <div class="d75">
+      <p class="p8">
+       Built for speed, endurance, and precision, giant pelagic fishes—from great white sharks and mako sharks to Atlantic bluefin tuna
+       and sailfish—patrol the open ocean’s blue highways, keeping marine food webs in delicate balance.
+      </p>
+     </div></div>
+    <div class="group d76">
+     <a href="https://youtu.be/nQDHif7Cng4?si=sDbdLUlHL27LqQHv" target="_blank" rel="noopener noreferrer" aria-label="Watch Hunters | Orcas &amp; sharks | Nat Geo Animals preview on YouTube" class="yt-link">
+      <img src="https://img.youtube.com/vi/nQDHif7Cng4/hqdefault.jpg" alt="Hunters | Orcas &amp; sharks | Nat Geo Animals preview" class="yt-thumb" onerror="this.onerror=null;this.src=this.src.replace('/maxresdefault.jpg','/hqdefault.jpg');">
+     </a>
+    </div></div></section>
+  <section class="s1">
+   <div class="d2">
+    <div class="d42">
+     <h2 class="h4">Wonders</h2>
+     <p class="p8">
+      Beneath rocky ledges and tidal reefs live invertebrates of astonishing ingenuity—from octopuses that shift color and texture in
+      milliseconds to regenerating starfish navigating the seafloor on thousands of hydraulic tube feet.
+     </p>
+    </div>
+    <div class="d61">
+     <div class="d77">
+      <img src="wonder sea.jpg" alt="Octopus camouflaged beside colorful starfish on a rocky deep-blue ocean reef">
+     </div>
+     <div class="group d78">
+     <a href="https://youtu.be/dYQU-mutnf4?si=zlKx7uDga474VbH_" target="_blank" rel="noopener noreferrer" aria-label="Watch Wonders | Marine life | Nat Geo Animals preview on YouTube" class="yt-link">
+      <img src="https://img.youtube.com/vi/dYQU-mutnf4/hqdefault.jpg" alt="Wonders | Marine life | Nat Geo Animals preview" class="yt-thumb" onerror="this.onerror=null;this.src=this.src.replace('/maxresdefault.jpg','/hqdefault.jpg');">
+     </a>
+    </div></div></div></section>
+  <section class="s12">
+   <div class="d2">
+    <div class="d42">
+     <h2 class="h4">Sea Plants</h2>
+     <p class="p8">
+      Towering giant kelp forests and coastal seagrass meadows form the emerald architecture of the sea—growing up to half a meter a
+      day, sheltering juvenile fish, and locking away vast stores of blue carbon.
+     </p>
+    </div>
+    <div class="d61">
+     <div class="d79">
+      <img src="deep sea plant.jpg" alt="Towering giant kelp forest and swaying sea anemones in moody deep-blue ocean water">
+     </div>
+     <div class="group d80">
+     <a href="https://youtu.be/puAheJYSZ9U?si=mOClaPLdIhATt5BI" target="_blank" rel="noopener noreferrer" aria-label="Watch Sea Plants &amp; glowing marine life preview on YouTube" class="yt-link">
+      <img src="https://img.youtube.com/vi/puAheJYSZ9U/hqdefault.jpg" alt="Sea Plants &amp; glowing marine life preview" class="yt-thumb" onerror="this.onerror=null;this.src=this.src.replace('/maxresdefault.jpg','/hqdefault.jpg');">
+     </a>
+    </div></div></div></section>
+  <section class="s1">
+   <div class="d2">
+    <div class="d42">
+     <h2 class="h4">Glow</h2>
+     <p class="p8">
+      Where sunlight never reaches, more than three-quarters of deep-sea fishes and drifters manufacture their own cold
+      bioluminescence—using electric-blue lures, emerald counter-illumination, and pulsing signals to hunt, hide, and communicate.
+     </p>
+    </div>
+    <div class="d61">
+     <div class="d77">
+      <img src="glowing.jpg" alt="Bioluminescent jellyfish glowing in deep midnight-blue ocean water">
+     </div>
+     <div class="group d78">
+     <a href="https://youtu.be/dTKUEvGYvSg?si=h2tDTHHoghOFUw6U" target="_blank" rel="noopener noreferrer" aria-label="Watch Glow &amp; deep-sea creatures | OceanXplorers preview on YouTube" class="yt-link">
+      <img src="https://img.youtube.com/vi/dTKUEvGYvSg/hqdefault.jpg" alt="Glow &amp; deep-sea creatures | OceanXplorers preview" class="yt-thumb" onerror="this.onerror=null;this.src=this.src.replace('/maxresdefault.jpg','/hqdefault.jpg');">
+     </a>
+    </div></div></div></section>
+  <section class="s13">
+   <div class="d81">
+    <div class="d82">
+     <h2 class="h4">Mysterious Ones</h2>
+     <p class="p8">
+      In the crushing cold of the abyssal and hadal zones, evolution takes surreal forms: colossal-eyed giant squid, translucent glass
+      octopuses, and ancient frilled sharks rarely glimpsed by human eyes.
+     </p>
+     <p class="p13">
+      Each deep-submersible descent reveals species entirely new to science, thriving around mineral-rich hydrothermal vents without a
+      single ray of sunlight.
+     </p>
+    </div>
+    <div class="group d83">
+     <a href="https://youtu.be/oaJIkGhAf7U?si=cEjzbcQJJuinrR6j" target="_blank" rel="noopener noreferrer" aria-label="Watch Mysterious Ones | Deep-sea giants | OceanXplorers preview on YouTube" class="yt-link">
+      <img src="https://img.youtube.com/vi/oaJIkGhAf7U/hqdefault.jpg" alt="Mysterious Ones | Deep-sea giants | OceanXplorers preview" class="yt-thumb" onerror="this.onerror=null;this.src=this.src.replace('/maxresdefault.jpg','/hqdefault.jpg');">
+     </a>
+    </div></div></section>
+  <section class="s14">
+   <div class="d2">
+    <div class="d42"><h2 class="h11">Protect the Sea</h2></div>
+    <div class="d84">
+     <div class="group d85">
+     <a href="https://youtu.be/ttcJMNlKif4?si=WUS5WDsNo2rnBxaN" target="_blank" rel="noopener noreferrer" aria-label="Watch Protect the Sea &amp; wildlife survival preview on YouTube" class="yt-link">
+      <img src="https://img.youtube.com/vi/ttcJMNlKif4/hqdefault.jpg" alt="Protect the Sea &amp; wildlife survival preview" class="yt-thumb" onerror="this.onerror=null;this.src=this.src.replace('/maxresdefault.jpg','/hqdefault.jpg');">
+     </a>
+    </div>
+     <div class="d86">
+      <h3 class="h2">Guardians of the Blue Planet — Conservation Documentary</h3>
+      <p class="p14">
+       Our oceans regulate global weather, sustain billions of livelihoods, and harbor half of all life on Earth—yet warming waters,
+       plastic pollution, and industrial overfishing threaten fragile marine habitats. This documentary follows marine biologists and
+       coastal communities restoring coral sanctuaries, curbing ghost-net waste, and defending high-seas biodiversity for future
+       generations.
+      </p>
+     </div></div></div></section></section>
+ <section id="trips">
+  <section class="s1">
+   <div class="d87">
+    <h1 class="h10">Trip Booking</h1>
+    <p class="p12">
+     Reserve small-group expeditions across iconic world landmarks, thriving jungle canopies, and accessible marine sanctuaries.
+    </p>
+   </div></section>
+  <section class="s13">
+   <div class="d2">
+    <h2 class="h4">Landmarks</h2>
+    <div class="d88">
+     <article class="group c4">
+      <div>
+       <div class="d89"><img src="EF tower book.jpg" alt="Eiffel Tower rising above Paris in golden morning light" class="m1"></div>
+       <div class="d70">
+        <h3 class="h6">Eiffel Tower</h3>
+        <p class="p13">Private summit access and architectural walk across Paris’s iron-lattice icon above the Seine.</p>
+       </div></div>
+      <div class="d90">
+       <div class="d91"><span class="t20">Per explorer</span> <span class="t21">£1,145</span></div>
+       <a class="k13" href="https://uk.trip.com/"><span>Book Now</span> <span class="ms t22">arrow_forward</span></a>
+      </div></article>
+     <article class="group c4">
+      <div>
+       <div class="d89">
+        <img src="Great Wall of China book.jpg" alt="Great Wall of China winding along misty green mountain ridges" class="m1">
+       </div>
+       <div class="d70">
+        <h3 class="h6">Great Wall of China</h3>
+        <p class="p13">Hike unrestored Jinshanling watchtowers and ridge-line ramparts with a Ming-era historian.</p>
+       </div></div>
+      <div class="d90">
+       <div class="d91"><span class="t20">Per explorer</span> <span class="t21">£2,059</span></div>
+       <a class="k13" href="https://uk.trip.com/"><span>Book Now</span> <span class="ms t22">arrow_forward</span></a>
+      </div></article>
+     <article class="group c4">
+      <div>
+       <div class="d89"><img src="pyramid.jpg"" alt="Great Pyramids of Giza rising over golden desert sands" class="m1"></div>
+       <div class="d70">
+        <h3 class="h6">Pyramids of Giza</h3>
+        <p class="p13">Explore the Giza Plateau, Great Sphinx, and Grand Egyptian Museum alongside a resident Egyptologist.</p>
+       </div></div>
+      <div class="d90">
+       <div class="d91"><span class="t20">Per explorer</span> <span class="t21">£1,951</span></div>
+       <a class="k13" href="https://uk.trip.com/"><span>Book Now</span> <span class="ms t22">arrow_forward</span></a>
+      </div></article>
+     <article class="group c4">
+      <div>
+       <div class="d89">
+        <img src="Machu Picchu.jpg" alt="Morning mist rising over the stone terraces of Machu Picchu in the Andes" class="m1">
+       </div>
+       <div class="d70">
+        <h3 class="h6">Machu Picchu</h3>
+        <p class="p13">Follow high cloud-forest Inca trails to the fifteenth-century mountain citadel with an archaeologist guide.</p>
+       </div></div>
+      <div class="d90">
+       <div class="d91"><span class="t20">Per explorer</span> <span class="t21">£2,443</span></div>
+       <a class="k13" href="https://uk.trip.com/"><span>Book Now</span> <span class="ms t22">arrow_forward</span></a>
+      </div></article>
+     <article class="group c4">
+      <div>
+       <div class="d89">
+        <img src="Colosseum.jpg" alt="Travertine arches of the Roman Colosseum bathed in warm afternoon sunlight" class="m1">
+       </div>
+       <div class="d70">
+        <h3 class="h6">Colosseum</h3>
+        <p class="p13">Step onto the arena floor and underground hypogeum chambers of Rome’s monumental amphitheater.</p>
+       </div></div>
+      <div class="d90">
+       <div class="d91"><span class="t20">Per explorer</span> <span class="t21">£1,344</span></div>
+       <a class="k13" href="https://uk.trip.com/"><span>Book Now</span> <span class="ms t22">arrow_forward</span></a>
+      </div></article>
+     <article class="group c4">
+      <div>
+       <div class="d89">
+        <img src="Taj Mahal.jpg" alt="White marble domes of the Taj Mahal reflected in tranquil gardens at sunrise" class="m1">
+       </div>
+       <div class="d70">
+        <h3 class="h6">Taj Mahal</h3>
+        <p class="p13">Enter the Mughal marble mausoleum at first light with an architectural historian and local artisans.</p>
+       </div></div>
+      <div class="d90">
+       <div class="d91"><span class="t20">Per explorer</span> <span class="t21">£1,682</span></div>
+       <a class="k13" href="https://uk.trip.com/"><span>Book Now</span> <span class="ms t22">arrow_forward</span></a>
+      </div></article>
+     <article class="group c4">
+      <div>
+       <div class="d89">
+        <img src="Grand Canyon.jpg" alt="Layered red sandstone cliffs of the Grand Canyon above the Colorado River" class="m1">
+       </div>
+       <div class="d70">
+        <h3 class="h6">Grand Canyon</h3>
+        <p class="p13">Descend Bright Angel Trail and raft Colorado River rapids through two billion years of geological strata.</p>
+       </div></div>
+      <div class="d90">
+       <div class="d91"><span class="t20">Per explorer</span> <span class="t21">£1,805</span></div>
+       <a class="k13" href="https://uk.trip.com/"><span>Book Now</span> <span class="ms t22">arrow_forward</span></a>
+      </div></article>
+     <article class="group c4">
+      <div>
+       <div class="d89">
+        <img src="Acropolis & Parthenon book.jpg" alt="Marble columns of the Parthenon crowning the Acropolis hill in Athens" class="m1">
+       </div>
+       <div class="d70">
+        <h3 class="h6">Acropolis &amp; Parthenon</h3>
+        <p class="p13">Guided morning ascent to the fifth-century BCE marble citadel and Acropolis Museum in Athens.</p>
+       </div></div>
+      <div class="d90">
+       <div class="d91"><span class="t20">Per explorer</span> <span class="t21">£1,291</span></div>
+       <a class="k13" href="https://uk.trip.com/"><span>Book Now</span> <span class="ms t22">arrow_forward</span></a>
+      </div></article>
+     <article class="group c4">
+      <div>
+       <div class="d89">
+        <img src="Petra (Al-Khazneh).jpg" alt="Rose-red sandstone facade of Petra Treasury glowing in warm desert sunlight" class="m1">
+       </div>
+       <div class="d70">
+        <h3 class="h6">Petra (Al-Khazneh)</h3>
+        <p class="p13">Walk the narrow Siq canyon into ancient Nabataean Petra at dawn, then stargaze in Wadi Rum.</p>
+       </div></div>
+      <div class="d90">
+       <div class="d91"><span class="t20">Per explorer</span> <span class="t21">£1,882</span></div>
+       <a class="k13" href="https://uk.trip.com/"><span>Book Now</span> <span class="ms t22">arrow_forward</span></a>
+      </div></article>
+     <article class="group c4">
+      <div>
+       <div class="d89">
+        <img src="Sydney Opera House book.jpg" alt="Sculptural white sails of the Sydney Opera House beside sparkling harbor waters" class="m1">
+       </div>
+       <div class="d70">
+        <h3 class="h6">Sydney Opera House</h3>
+        <p class="p13">Backstage architectural tour beneath the vaulted concrete shells paired with a twilight harbor sail.</p>
+       </div></div>
+      <div class="d90">
+       <div class="d91"><span class="t20">Per explorer</span> <span class="t21">£1,398</span></div>
+       <a class="k13" href="https://uk.trip.com/"><span>Book Now</span> <span class="ms t22">arrow_forward</span></a>
+      </div></article></div></div></section>
+  <section class="s1">
+   <div class="d2">
+    <h2 class="h4">Jungle</h2>
+    <div class="d92">
+     <article class="group c4">
+      <div>
+       <div class="d89">
+        <img src="amazon rainforest.jpg" alt="Emerald canopy of the Amazon rainforest and winding river tributaries" class="m1">
+       </div>
+       <div class="d70">
+        <h3 class="h6">Amazon Basin</h3>
+        <p class="p13">Paddle flooded igapó forests at dawn and climb canopy towers to spot macaws and river dolphins.</p>
+       </div></div>
+      <div class="d90">
+       <div class="d91"><span class="t20">Per explorer</span> <span class="t21">£2,796</span></div>
+       <a class="k13" href="https://www.jacadatravel.com/"><span>Book Now</span> <span class="ms t22">arrow_forward</span></a>
+      </div></article>
+     <article class="group c4">
+      <div>
+       <div class="d89"><img src="The congo rainforest.jpg" alt="Dense misty emerald canopy of the Congo Basin rainforest" class="m1"></div>
+       <div class="d70">
+        <h3 class="h6">Congo Basin</h3>
+        <p class="p13">Trek through emerald forest clearings alongside conservation trackers to observe western lowland gorillas.</p>
+       </div></div>
+      <div class="d90">
+       <div class="d91"><span class="t20">Per explorer</span> <span class="t21">£3,449</span></div>
+       <a class="k13" href="https://www.jacadatravel.com/"><span>Book Now</span> <span class="ms t22">arrow_forward</span></a>
+      </div></article>
+     <article class="group c4">
+      <div>
+       <div class="d89">
+        <img src="The Daintree Rainforest.jpg" alt="Ancient fern-lined Daintree rainforest river winding toward the coast" class="m1">
+       </div>
+       <div class="d70">
+        <h3 class="h6">Daintree Rainforest</h3>
+        <p class="p13">Explore Earth’s oldest living rainforest where ancient tree ferns meet tropical Queensland coves.</p>
+       </div></div>
+      <div class="d90">
+       <div class="d91"><span class="t20">Per explorer</span> <span class="t21">£2,113</span></div>
+       <a class="k13" href="https://www.jacadatravel.com/"><span>Book Now</span> <span class="ms t22">arrow_forward</span></a>
+      </div></article></div></div></section>
+  <section class="s14">
+   <div class="d2">
+    <h2 class="h4">Sea</h2>
+    <div class="d92">
+     <article class="group c4">
+      <div>
+       <div class="d89">
+        <img src="deep sea plant.jpg" alt="Sunlit turquoise coral reef teeming with vibrant tropical marine life" class="m1">
+       </div>
+       <div class="d70">
+        <h3 class="h6">Great Barrier Reef</h3>
+        <p class="p13">Sail outer coral atolls with marine biologists to snorkel living reefs, sea turtles, and manta rays.</p>
+       </div></div>
+      <div class="d90">
+       <div class="d91"><span class="t20">Per explorer</span> <span class="t21">£2,220</span></div>
+       <a class="k13" href="https://www.diveworldwide.com/"><span>Book Now</span> <span class="ms t22">arrow_forward</span></a>
+      </div></article>
+     <article class="group c4">
+      <div>
+       <div class="d89">
+        <img src="wonder sea.jpg" alt="Emerald karst islands rising from crystal-clear turquoise lagoons in Raja Ampat" class="m1">
+       </div>
+       <div class="d70">
+        <h3 class="h6">Raja Ampat Islands</h3>
+        <p class="p13">Cruise limestone karst lagoons and dive the richest coral biodiversity hotspot on Earth.</p>
+       </div></div>
+      <div class="d90">
+       <div class="d91"><span class="t20">Per explorer</span> <span class="t21">£3,012</span></div>
+       <a class="k13" href="https://www.diveworldwide.com/"><span>Book Now</span> <span class="ms t22">arrow_forward</span></a>
+      </div></article>
+     <article class="group c4">
+      <div>
+       <div class="d89">
+        <img src="sea animals.jpg" alt="Sunlit marine sanctuary teeming with schools of reef fish and coastal corals" class="m1">
+       </div>
+       <div class="d70">
+        <h3 class="h6">Galápagos Marine Reserve</h3>
+        <p class="p13">Snorkel volcanic coves alongside sea lions, marine iguanas, and schooling hammerheads.</p>
+       </div></div>
+      <div class="d90">
+       <div class="d91"><span class="t20">Per explorer</span> <span class="t21">£3,188</span></div>
+       <a class="k13" href="https://www.diveworldwide.com/"><span>Book Now</span> <span class="ms t22">arrow_forward</span></a>
+      </div></article></div></div></section></section>
 </body>
 </html>
